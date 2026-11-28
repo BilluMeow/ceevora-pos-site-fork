@@ -224,7 +224,8 @@ details p { margin: 0 0 18px; color: var(--ink-2); }
 .viewer { border: 0; padding: 0; background: transparent; width: min(1280px, 94vw); max-height: 92vh; overflow: visible; }
 .viewer::backdrop { background: rgba(3, 18, 20, .82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .viewer img { border-radius: 14px; width: 100%; max-height: 88vh; object-fit: contain; background: #fff; }
-.viewer iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; background: #000; }
+.viewer iframe, .viewer video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; background: #000; }
+.viewer video:fullscreen { border-radius: 0; }
 .viewer .close { position: absolute; top: -54px; inset-inline-end: 0; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

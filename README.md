@@ -42,10 +42,12 @@ Countries, cities and dialling codes are in `COUNTRIES` in `app.js`.
 ## Editing text
 All English and Arabic text is in `strings.js`. After changing it, run `python build.py` so the English text is baked into `index.html` (faster first paint and better for Google).
 
-## Adding the marketing video
-Upload it to YouTube, then put its ID in `youtubeId` in `config.js`.
+## Marketing video
+The films are hosted on the site itself in `assets/video/` (`video` in `config.js`): `ceevora-en-*` (88 s) and `ceevora-ar-*` (104 s), each as `-1080.mp4` (Full HD), `-720.mp4` (used on slow or data-saver connections) and `-poster.jpg`. Arabic visitors get the Arabic film.
 
-The "Watch the tour" button and the video card then play it in a pop-up.
+The "Watch the tour" button and the video card play it in a pop-up. Nothing downloads until someone presses play. On phones it opens full screen; Android also turns it to landscape. iPhones do not let websites force landscape, so they open the full-screen player and follow the phone's rotation.
+
+To replace a film, export it from `~/ceevora-video` (see its README) and re-encode with the same names. A YouTube ID in `youtubeId` is only used if `video` is removed.
 
 ## Running locally
 `python -m http.server` in this folder, then open http://localhost:8000.

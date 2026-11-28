@@ -174,7 +174,31 @@ viewer.addEventListener("close", () => { $("#viewerBody").innerHTML = ""; });
 viewer.onclick = (e) => { if (e.target === viewer || e.target.closest(".close")) viewer.close(); };
 $("#galImgBtn").onclick = () => openViewer(`<img src="${img($("#galImg").dataset.k)}" alt="${$("#galImg").alt}">`);
 
-if (CFG.youtubeId || CFG.youtubeIdAr) {
+// Marketing film. Self-hosted MP4 (1080p; 720p on slow or data-saver connections). On phones it opens full screen and,
+// where the browser allows it (Android), turns to landscape. iPhones can't be forced: their full-screen player follows the phone.
+const film = () => CFG.video && (CFG.video[lang] || CFG.video.en);
+const isPhone = () => matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 820;
+const slowNet = () => { const c = navigator.connection; return !!c && (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || "")); };
+function playFilm() {
+  const base = film();
+  openViewer(`<video controls playsinline preload="auto" poster="${base}-poster.jpg" src="${base}-${slowNet() ? 720 : 1080}.mp4"></video>`);
+  const v = $("#viewerBody video");
+  v.play().catch(() => {});
+  if (!isPhone()) return;
+  const fs = v.requestFullscreen ? v.requestFullscreen({ navigationUI: "hide" }) : v.webkitRequestFullscreen ? v.webkitRequestFullscreen() : null;
+  if (fs && fs.then) fs.then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {})).catch(() => {});
+  else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();  // iPhone
+  // leaving full screen on a phone closes the player too
+  const done = () => { if (!document.fullscreenElement && !document.webkitFullscreenElement) { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); viewer.close(); } };
+  document.addEventListener("fullscreenchange", done);
+  viewer.addEventListener("close", () => document.removeEventListener("fullscreenchange", done), { once: true });
+  v.addEventListener("webkitendfullscreen", () => viewer.close(), { once: true });
+}
+if (film()) {
+  $("#videoSoon").hidden = true;
+  $("#videoBtn").onclick = playFilm;
+  $("#watchBtn").onclick = (e) => { e.preventDefault(); playFilm(); };
+} else if (CFG.youtubeId || CFG.youtubeIdAr) {
   $("#videoSoon").hidden = true;
   $("#videoBtn").onclick = () => openViewer(
     `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId())}?autoplay=1&rel=0&hl=${lang}&cc_load_policy=1" title="Ceevora POS tour" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`);

@@ -178,12 +178,18 @@ $("#galImgBtn").onclick = () => openViewer(`<img src="${img($("#galImg").dataset
 // where the browser allows it (Android), turns to landscape. iPhones can't be forced: their full-screen player follows the phone.
 const film = () => CFG.video && (CFG.video[lang] || CFG.video.en);
 const isPhone = () => matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 820;
-const slowNet = () => { const c = navigator.connection; return !!c && (c.saveData || /(^|-)(2g|3g)$/.test(c.effectiveType || "")); };
+const slowNet = () => { const c = navigator.connection; return !!c && (c.saveData || /2g$/.test(c.effectiveType || "")); };
 function playFilm() {
   const base = film();
   openViewer(`<video controls playsinline preload="auto" poster="${base}-poster.jpg" src="${base}-${slowNet() ? 720 : 1080}.mp4"></video>`);
   const v = $("#viewerBody video");
   v.play().catch(() => {});
+  // Full HD first; if it stalls twice on a slow line, drop to 720p from the same second
+  let stalls = 0;
+  v.addEventListener("waiting", () => {
+    if (v.currentTime < 0.5 || !v.src.endsWith("-1080.mp4") || ++stalls < 2) return;
+    const t = v.currentTime; v.src = `${base}-720.mp4`; v.currentTime = t; v.play().catch(() => {});
+  });
   if (!isPhone()) return;
   const fs = v.requestFullscreen ? v.requestFullscreen({ navigationUI: "hide" }) : v.webkitRequestFullscreen ? v.webkitRequestFullscreen() : null;
   if (fs && fs.then) fs.then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {})).catch(() => {});

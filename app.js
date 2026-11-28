@@ -175,7 +175,8 @@ viewer.onclick = (e) => { if (e.target === viewer || e.target.closest(".close"))
 $("#galImgBtn").onclick = () => openViewer(`<img src="${img($("#galImg").dataset.k)}" alt="${$("#galImg").alt}">`);
 
 // Marketing film. Self-hosted MP4 (1080p; 720p on slow or data-saver connections). On phones it opens full screen and,
-// where the browser allows it (Android), turns to landscape. iPhones can't be forced: their full-screen player follows the phone.
+// where the browser allows it (Android), turns to landscape. iPhone Safari can neither go full screen with page elements
+// nor rotate the screen, so there the player fills the screen with the film already turned sideways (straightens if the phone is turned).
 const film = () => CFG.video && (CFG.video[lang] || CFG.video.en);
 const isPhone = () => matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 820;
 const slowNet = () => { const c = navigator.connection; return !!c && (c.saveData || /2g$/.test(c.effectiveType || "")); };
@@ -191,14 +192,19 @@ function playFilm() {
     const t = v.currentTime; v.src = `${base}-720.mp4`; v.currentTime = t; v.play().catch(() => {});
   });
   if (!isPhone()) return;
+  if (/iPhone|iPod/.test(navigator.userAgent) || (!v.requestFullscreen && !v.webkitRequestFullscreen)) {  // iPhone
+    const root = document.documentElement;
+    viewer.classList.add("film-full"); root.classList.add("film-lock");
+    viewer.addEventListener("close", () => { viewer.classList.remove("film-full"); root.classList.remove("film-lock"); }, { once: true });
+    v.addEventListener("ended", () => viewer.close(), { once: true });
+    return;
+  }
   const fs = v.requestFullscreen ? v.requestFullscreen({ navigationUI: "hide" }) : v.webkitRequestFullscreen ? v.webkitRequestFullscreen() : null;
   if (fs && fs.then) fs.then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {})).catch(() => {});
-  else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();  // iPhone
   // leaving full screen on a phone closes the player too
   const done = () => { if (!document.fullscreenElement && !document.webkitFullscreenElement) { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); viewer.close(); } };
   document.addEventListener("fullscreenchange", done);
   viewer.addEventListener("close", () => document.removeEventListener("fullscreenchange", done), { once: true });
-  v.addEventListener("webkitendfullscreen", () => viewer.close(), { once: true });
 }
 if (film()) {
   $("#videoSoon").hidden = true;

@@ -623,3 +623,14 @@ html { scrollbar-color: color-mix(in srgb, var(--ink-2) 60%, transparent) var(--
   [dir="rtl"] .plans tbody th { box-shadow: -1px 0 0 var(--line); }
   .plans th, .plans td { padding: 12px 10px; }
 }
+
+/* iPhone film player: Safari can't rotate the screen, so the film fills it sideways and straightens when the phone is turned */
+html.film-lock, html.film-lock body { overflow: hidden; }
+.viewer.film-full { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; background: #000; }
+.viewer.film-full::backdrop { background: #000; }
+.viewer.film-full video { position: fixed; top: 50%; left: 50%; width: 100vh; width: 100dvh; height: 100vw; aspect-ratio: auto; max-width: none; border-radius: 0; object-fit: contain; transform: translate(-50%, -50%) rotate(90deg); }
+.viewer.film-full .close { position: fixed; top: 14px; right: 14px; inset-inline-end: auto; z-index: 2; transform: rotate(90deg); }
+@media (orientation: landscape) {
+  .viewer.film-full video { width: 100vw; height: 100vh; height: 100dvh; transform: translate(-50%, -50%); }
+  .viewer.film-full .close { transform: none; }
+}

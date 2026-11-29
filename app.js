@@ -20,7 +20,11 @@ const FAQ = { setup: 3, operations: 4, permissions: 3, reporting: 3 };
 // Arabic visitors see the Arabic (right-to-left) screens from assets/ar/.
 const shotDir = () => (lang === "ar" ? "assets/ar/" : "assets/");
 const img = (k) => `${shotDir()}cevora-${k}.webp`;
-const srcset = (k) => `${shotDir()}cevora-${k}-960.webp 960w, ${img(k)} ${lang === "ar" ? 2103 : 1672}w`;
+// Arabic screens are rendered at 4x (about 7650 px), so each screen size gets a sharp file; English ones are the original captures.
+const AR_W = [960, 1600, 2400, 3840];
+const srcset = (k, big) => lang === "ar"
+  ? AR_W.map((w) => `assets/ar/cevora-${k}-${w}.webp ${w}w`).concat(big ? [`assets/ar/cevora-${k}-8k.webp 7648w`] : []).join(", ")
+  : `assets/cevora-${k}-960.webp 960w, ${img(k)} 1672w`;
 function swapImg(el, k) {
   if (el.dataset.k === k && el.dataset.l === lang) return;
   el.dataset.k = k; el.dataset.l = lang;
@@ -174,7 +178,9 @@ const viewer = $("#viewer");
 const openViewer = (html) => { $("#viewerBody").innerHTML = html; viewer.showModal(); };
 viewer.addEventListener("close", () => { $("#viewerBody").innerHTML = ""; });
 viewer.onclick = (e) => { if (e.target === viewer || e.target.closest(".close")) viewer.close(); };
-$("#galImgBtn").onclick = () => openViewer(`<img src="${img($("#galImg").dataset.k)}" alt="${$("#galImg").alt}">`);
+// Zoom view: the sharpest file the screen can use; on phones the screen opens large and scrolls sideways so the text is readable.
+$("#galImgBtn").onclick = () => { const k = $("#galImg").dataset.k;
+  openViewer(`<div class="shotwrap"><img src="${img(k)}" srcset="${srcset(k, true)}" sizes="(max-width: 700px) 260vw, 94vw" alt="${$("#galImg").alt}"></div>`); };
 
 // Marketing film. Self-hosted MP4 (1080p; 720p on slow or data-saver connections). On phones it opens full screen and,
 // where the browser allows it (Android), turns to landscape. iPhone Safari can neither go full screen with page elements

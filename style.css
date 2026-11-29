@@ -639,3 +639,8 @@ html.film-lock, html.film-lock body { overflow: hidden; }
 .nav.scrolled { --lg-tint-bar: color-mix(in srgb, var(--card) 87%, var(--brand) 13%); --lg-shadow: 0 0 0 1px rgba(13,43,45,.2), 0 14px 30px -12px rgba(2,20,22,.45); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nav.scrolled { --lg-tint-bar: color-mix(in srgb, var(--card) 94%, var(--brand) 6%); --lg-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 14px 30px -12px rgba(0,0,0,.7); } }
 :root[data-theme="dark"] .nav.scrolled { --lg-tint-bar: color-mix(in srgb, var(--card) 94%, var(--brand) 6%); --lg-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 14px 30px -12px rgba(0,0,0,.7); }
+
+/* Screenshot zoom: on phones the app screen opens at 2.6x width and scrolls sideways, so its text is big enough to read */
+.viewer .shotwrap { overflow: auto; max-height: 88vh; border-radius: 14px; background: #fff; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.viewer .shotwrap img { display: block; border-radius: 0; }
+@media (max-width: 700px) { .viewer .shotwrap img { width: 260vw; max-width: none; max-height: none; } }

@@ -116,7 +116,6 @@ function render() {
   // The button offers the other language: English with the Canadian flag, Arabic with the Saudi flag.
   const other = lang === "ar" ? "en" : "ar";
   $("#langBtn").lang = other;
-  $("#langBtn").classList.toggle("lang-big", lang === "ar");
   const fl = $("#langFlag"), ca = other === "en";
   fl.src = `assets/flags/${ca ? "ca" : "sa"}.webp`; // 320px-wide masters, drawn at ~28px, so they stay sharp on any screen
   fl.width = ca ? 32 : 27; fl.height = ca ? 16 : 18;

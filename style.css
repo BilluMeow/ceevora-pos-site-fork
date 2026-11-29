@@ -634,3 +634,8 @@ html.film-lock, html.film-lock body { overflow: hidden; }
   .viewer.film-full video { width: 100vw; height: 100vh; height: 100dvh; transform: translate(-50%, -50%); }
   .viewer.film-full .close { transform: none; }
 }
+
+/* Scrolled top bar: solid and outlined so it stands apart from white sections (light) and dark ones (dark); nothing shows through */
+.nav.scrolled { --lg-tint-bar: color-mix(in srgb, var(--card) 87%, var(--brand) 13%); --lg-shadow: 0 0 0 1px rgba(13,43,45,.2), 0 14px 30px -12px rgba(2,20,22,.45); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nav.scrolled { --lg-tint-bar: color-mix(in srgb, var(--card) 94%, var(--brand) 6%); --lg-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 14px 30px -12px rgba(0,0,0,.7); } }
+:root[data-theme="dark"] .nav.scrolled { --lg-tint-bar: color-mix(in srgb, var(--card) 94%, var(--brand) 6%); --lg-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 14px 30px -12px rgba(0,0,0,.7); }

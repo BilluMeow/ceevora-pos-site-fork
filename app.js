@@ -133,6 +133,7 @@ function render() {
   showGal(gal);
   showType(type);
   document.querySelectorAll("img[data-shot]").forEach((el) => swapImg(el, el.dataset.shot));  // hero + video card
+  document.documentElement.classList.remove("lang-wait");  // Arabic text is in: show the page (see index.html head)
 }
 
 $("#langBtn").onclick = () => setLang(lang === "ar" ? "en" : "ar");

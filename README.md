@@ -6,7 +6,7 @@ Static marketing site for Ceevora POS (point of sale for Saudi Arabia). One page
 - `style.css` – styles, including the liquid-glass material (nav, hero buttons, chips, video card, ZATCA panel, demo form)
 - `app.js` – language switch, screenshot gallery, business-type tabs, FAQ, demo form (opens an email draft to info@ceevora.com)
 - `strings.js` – every English and Arabic string
-- `assets/` – product screenshots (WebP) and logo
+- `assets/` – product screenshots (WebP) and logo; `assets/ar/` holds the Arabic (right-to-left) versions shown on the Arabic page, rendered by `~/ceevora-video/siteshots.py` from the same Arabic rebuilds as the Arabic film
 
 ## Settings (config.js)
 Everything the team needs to switch on lives in `config.js`. Empty values keep a feature hidden:

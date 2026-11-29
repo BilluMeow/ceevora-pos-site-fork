@@ -17,11 +17,13 @@ const SHOTS = [
 const MODULES = ["payments", "shifts", "catalog", "inventory", "kitchen", "customers", "accounting", "reporting", "branches", "ai", "integrations"];
 const TYPE_IMG = { cafe: "terminal", bakery: "stock", restaurant: "transaction_history", retail: "products" };
 const FAQ = { setup: 3, operations: 4, permissions: 3, reporting: 3 };
-const img = (k) => `assets/cevora-${k}.webp`;
-const srcset = (k) => `assets/cevora-${k}-960.webp 960w, ${img(k)} 1672w`;
+// Arabic visitors see the Arabic (right-to-left) screens from assets/ar/.
+const shotDir = () => (lang === "ar" ? "assets/ar/" : "assets/");
+const img = (k) => `${shotDir()}cevora-${k}.webp`;
+const srcset = (k) => `${shotDir()}cevora-${k}-960.webp 960w, ${img(k)} ${lang === "ar" ? 2103 : 1672}w`;
 function swapImg(el, k) {
-  if (el.dataset.k === k) return;
-  el.dataset.k = k;
+  if (el.dataset.k === k && el.dataset.l === lang) return;
+  el.dataset.k = k; el.dataset.l = lang;
   el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap"); // restart the fade
   el.srcset = srcset(k); el.src = img(k);
 }
@@ -127,6 +129,7 @@ function render() {
   setLinks();
   showGal(gal);
   showType(type);
+  document.querySelectorAll("img[data-shot]").forEach((el) => swapImg(el, el.dataset.shot));  // hero + video card
 }
 
 $("#langBtn").onclick = () => setLang(lang === "ar" ? "en" : "ar");

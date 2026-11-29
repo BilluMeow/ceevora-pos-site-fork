@@ -644,3 +644,9 @@ html.film-lock, html.film-lock body { overflow: hidden; }
 .viewer .shotwrap { overflow: auto; max-height: 88vh; border-radius: 14px; background: #fff; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
 .viewer .shotwrap img { display: block; border-radius: 0; }
 @media (max-width: 700px) { .viewer .shotwrap img { width: 260vw; max-width: none; max-height: none; } }
+
+/* Glass buttons/chips: the sheen fades out over the whole height (its hard lower edge drew a line through the text in iPhone Safari) */
+.lg-btn::after, .lg-chip-pill::after, .spec.lg-btn::after { inset: 1px; background: linear-gradient(to bottom, var(--lg-sheen), transparent 70%); }
+/* Arabic glyphs sit low in IBM Plex Sans Arabic's line box: lift the text so it is centred in pills and buttons */
+[dir="rtl"] .btn { padding-top: 10px; padding-bottom: 14px; }
+[dir="rtl"] .lg-chip-pill { padding-top: 5px; padding-bottom: 11px; }

@@ -1,0 +1,32 @@
+# Ceevora POS
+
+> Ceevora POS (Arabic: سيڤورا POS) is a cloud point of sale and back-office system for cafés, bakeries and donut shops, restaurants and specialty retail in Saudi Arabia and the Middle East. It runs on Windows and Android POS devices, in Arabic (right to left) and English.
+
+Website (English): https://notyousha.github.io/ceevora-pos-site/
+Website (Arabic): https://notyousha.github.io/ceevora-pos-site/ar/
+Contact and demo requests: info@ceevora.com
+Pricing: quoted per business after a demo (no public price list).
+
+## What it does
+
+- Point of sale and payments: barcode scanning, held orders, discounts, returns and split payments; cash and supported mada, Visa, Mastercard and digital wallet payments.
+- Offline sales: when the internet is down, supported checkout transactions are saved on the POS device and sync to the cloud automatically when the connection returns. Online refunds, reports and provider integrations need a connection.
+- Business day, shifts and cash: open the business date, check in cashiers, record drawer cash in and out, reconcile at shift close.
+- Product catalogue, pricing and promotions: photos, categories, units, barcodes, prices, shop-specific menus, combos and offers.
+- Purchase orders and inventory: raw materials, packaging and finished goods; batch and expiry tracking; stock counts, variances and adjustments; recipe ingredients deducted at checkout when inventory is enabled.
+- Central kitchen and store transfers: receive finished goods from a central kitchen, move stock between shops, track waste and damage.
+- Customers and credit orders: customer-specific prices and credit terms for dealers, schools and cafés.
+- Accounting and general ledger: payment methods and business events mapped to the chart of accounts; store-level daily journal vouchers with drill-down to receipts.
+- Management console and reports: sales by shop, hour, terminal, cashier, product and category; daily sales, promotions and VAT reports with CSV or Excel export.
+- AI Report Builder (optional module): ask plain-language questions about sales, filter by date and location, export results to Excel.
+- Multi-branch management: locations, registered terminals, role-based staff access and supervisor approvals.
+
+## Notes for accuracy
+
+- Saudi e-invoicing (ZATCA): businesses should share their requirements with Ceevora to confirm the supported configuration; the site makes no certification claim.
+- Hardware such as payment terminals, receipt printers, cash drawers, scanners and scales is confirmed per model with Ceevora.
+
+## Media
+
+- Product tour video (English, 88 s): https://notyousha.github.io/ceevora-pos-site/assets/video/ceevora-en-1080.mp4
+- Product tour video (Arabic, 104 s): https://notyousha.github.io/ceevora-pos-site/assets/video/ceevora-ar-1080.mp4

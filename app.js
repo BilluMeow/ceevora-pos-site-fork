@@ -18,13 +18,13 @@ const MODULES = ["payments", "shifts", "catalog", "inventory", "kitchen", "custo
 const TYPE_IMG = { cafe: "terminal", bakery: "stock", restaurant: "transaction_history", retail: "products" };
 const FAQ = { setup: 3, operations: 4, permissions: 3, reporting: 3 };
 // Arabic visitors see the Arabic (right-to-left) screens from assets/ar/.
-const shotDir = () => (lang === "ar" ? "assets/ar/" : "assets/");
+const shotDir = () => ROOT + (lang === "ar" ? "assets/ar/" : "assets/");
 const img = (k) => `${shotDir()}cevora-${k}.webp`;
 // Arabic screens are rendered at 4x (about 7650 px), so each screen size gets a sharp file; English ones are the original captures.
 const AR_W = [960, 1600, 2400, 3840];
 const srcset = (k, big) => lang === "ar"
-  ? AR_W.map((w) => `assets/ar/cevora-${k}-${w}.webp ${w}w`).concat(big ? [`assets/ar/cevora-${k}-8k.webp 7648w`] : []).join(", ")
-  : `assets/cevora-${k}-960.webp 960w, ${img(k)} 1672w`;
+  ? AR_W.map((w) => `${ROOT}assets/ar/cevora-${k}-${w}.webp ${w}w`).concat(big ? [`${ROOT}assets/ar/cevora-${k}-8k.webp 7648w`] : []).join(", ")
+  : `${ROOT}assets/cevora-${k}-960.webp 960w, ${img(k)} 1672w`;
 function swapImg(el, k) {
   if (el.dataset.k === k && el.dataset.l === lang) return;
   el.dataset.k = k; el.dataset.l = lang;
@@ -35,15 +35,9 @@ function swapImg(el, k) {
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Language: ?lang=ar in the link wins (for Arabic ads), then the visitor's saved choice, then their phone's language.
 const params = new URLSearchParams(location.search);
-let lang = "en";
-{
-  let saved = null;
-  try { saved = localStorage.getItem("lang"); } catch {}
-  const q = params.get("lang");
-  if (q === "ar" || q === "en") lang = q;
-  else if (saved === "ar" || saved === "en") lang = saved;
-  else if ((navigator.languages || [navigator.language]).some((l) => /^ar(-|_|$)/i.test(l || ""))) lang = "ar";
-}
+// Language = the page: / is English, /ar/ is Arabic (the head script sends Arabic visitors to /ar/). ROOT reaches the site folder from /ar/.
+const ROOT = document.documentElement.dataset.root || "";
+let lang = document.documentElement.lang === "ar" ? "ar" : "en";
 // Remember which ad or campaign brought the visitor, for the demo request email.
 const UTM = (() => {
   const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "fbclid", "ttclid"];
@@ -110,7 +104,6 @@ function render() {
   // Keep search/share tags in step with the language, so ?lang=ar is indexed as its own Arabic page.
   document.querySelector('meta[name="description"]').content = t("metaDesc");
   document.querySelector('meta[property="og:locale"]').content = lang === "ar" ? "ar_SA" : "en_US";
-  document.querySelector('link[rel="canonical"]').href = location.origin + location.pathname + (params.get("lang") === "ar" ? "?lang=ar" : "");
   document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
   document.querySelectorAll("[data-t-label]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.tLabel)));
   document.querySelectorAll("[data-t-ph]").forEach((el) => { el.placeholder = t(el.dataset.tPh); });
@@ -121,7 +114,7 @@ function render() {
   const other = lang === "ar" ? "en" : "ar";
   $("#langBtn").lang = other;
   const fl = $("#langFlag"), ca = other === "en";
-  fl.src = `assets/flags/${ca ? "ca" : "sa"}.webp`; // 320px-wide masters, drawn at ~28px, so they stay sharp on any screen
+  fl.src = `${ROOT}assets/flags/${ca ? "ca" : "sa"}.webp`; // 320px-wide masters, drawn at ~28px, so they stay sharp on any screen
   fl.width = ca ? 32 : 27; fl.height = ca ? 16 : 18;
   $("#langLabel").textContent = STR[other].lang_full;
   fillCountries();
@@ -133,17 +126,15 @@ function render() {
   showGal(gal);
   showType(type);
   document.querySelectorAll("img[data-shot]").forEach((el) => swapImg(el, el.dataset.shot));  // hero + video card
-  document.documentElement.classList.remove("lang-wait");  // Arabic text is in: show the page (see index.html head)
 }
 
 $("#langBtn").onclick = () => setLang(lang === "ar" ? "en" : "ar");
-function setLang(next) {
+function setLang(next) {  // each language has its own page: / and /ar/ (keeps UTM tags and the #section)
   if (next === lang) return;
-  lang = next;
-  try { localStorage.setItem("lang", lang); } catch {}
-  const u = new URL(location.href); u.searchParams.set("lang", lang); history.replaceState(null, "", u);
-  // Cross-fade the whole page between languages where the browser supports it.
-  if (document.startViewTransition && !reduceMotion) document.startViewTransition(render); else render();
+  try { localStorage.setItem("lang", next); } catch {}
+  const u = new URL(next === "ar" ? `${ROOT}ar/` : ROOT || "./", location.href);
+  const q = new URLSearchParams(location.search); q.delete("lang"); u.search = q.toString(); u.hash = location.hash;
+  location.href = u;
 }
 $("#galTabs").onclick = (e) => { const b = e.target.closest("button"); if (b) showGal(+b.dataset.i); };
 $("#galPrev").onclick = () => showGal(gal + (lang === "ar" ? 1 : -1));
@@ -186,7 +177,7 @@ $("#galImgBtn").onclick = () => { const k = $("#galImg").dataset.k;
 // Marketing film. Self-hosted MP4 (1080p; 720p on slow or data-saver connections). On phones it opens full screen and,
 // where the browser allows it (Android), turns to landscape. iPhone Safari can neither go full screen with page elements
 // nor rotate the screen, so there the player fills the screen with the film already turned sideways (straightens if the phone is turned).
-const film = () => CFG.video && (CFG.video[lang] || CFG.video.en);
+const film = () => CFG.video && ROOT + (CFG.video[lang] || CFG.video.en);
 const isPhone = () => matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 820;
 const slowNet = () => { const c = navigator.connection; return !!c && (c.saveData || /2g$/.test(c.effectiveType || "")); };
 function playFilm() {

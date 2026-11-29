@@ -22,8 +22,8 @@ Everything the team needs to switch on lives in `config.js`. Empty values keep a
 | `customers` | "Shops running on Ceevora" section. Real customers with permission only |
 
 ## Links for ads
-- Arabic ads: link to `https://notyousha.github.io/ceevora-pos-site/?lang=ar` (visitors whose phone is set to Arabic get Arabic anyway).
-- Add UTM tags so each demo request email says which ad brought the visitor, e.g. `?lang=ar&utm_source=instagram&utm_campaign=video1`.
+- Arabic ads: link to `https://notyousha.github.io/ceevora-pos-site/ar/` (the Arabic page has its own address; old `?lang=ar` links and phones set to Arabic are sent there automatically).
+- Add UTM tags so each demo request email says which ad brought the visitor, e.g. `ar/?utm_source=instagram&utm_campaign=video1`.
 
 ## Ad kit (ad-kit/)
 Ready-made ad images in Arabic and English: `ceevora-story-*.jpg` (1080x1920, Instagram/TikTok/Snapchat stories), `ceevora-square-*.jpg` (1080x1080 feed), `ceevora-wide-*.jpg` (1200x628, link previews / YouTube). To change the wording, edit `ad-kit/ad.html`, start `python -m http.server 8765` in the repo root and run `python ad-kit/render.py`.
@@ -40,7 +40,12 @@ The form sends requests to info@ceevora.com through FormSubmit (formsubmit.co). 
 Countries, cities and dialling codes are in `COUNTRIES` in `app.js`.
 
 ## Editing text
-All English and Arabic text is in `strings.js`. After changing it, run `python build.py` so the English text is baked into `index.html` (faster first paint and better for Google).
+All English and Arabic text is in `strings.js`. After changing it (or `index.html`), run `python build.py`: it writes the English text into `index.html` and builds the Arabic page `ar/index.html` (right to left, Arabic title and description, own address). Never edit `ar/index.html` by hand.
+
+## Search engines and AI assistants
+- `sitemap.xml` lists both pages; `llms.txt` describes Ceevora in plain facts for AI assistants (keep it in step with the site).
+- The `*.txt` file named like a long hex string is the IndexNow key (instant indexing on Bing and others). Ping after changes:
+  `curl -X POST https://api.indexnow.org/indexnow -H "Content-Type: application/json" -d '{"host":"notyousha.github.io","key":"<key>","keyLocation":"https://notyousha.github.io/ceevora-pos-site/<key>.txt","urlList":["https://notyousha.github.io/ceevora-pos-site/","https://notyousha.github.io/ceevora-pos-site/ar/"]}'`
 
 ## Marketing video
 The films are hosted on the site itself in `assets/video/` (`video` in `config.js`): `ceevora-en-*` (88 s) and `ceevora-ar-*` (104 s), each as `-1080.mp4` (Full HD), `-720.mp4` (used on slow or data-saver connections) and `-poster.jpg`. Arabic visitors get the Arabic film.

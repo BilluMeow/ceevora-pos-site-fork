@@ -650,3 +650,15 @@ html.film-lock, html.film-lock body { overflow: hidden; }
 /* Arabic glyphs sit low in IBM Plex Sans Arabic's line box: lift the text so it is centred in pills and buttons */
 [dir="rtl"] .btn { padding-top: 10px; padding-bottom: 14px; }
 [dir="rtl"] .lg-chip-pill { padding-top: 5px; padding-bottom: 11px; }
+
+/* ---------- Matte experiment (?matte=1): same colours and frosted blur, no shine ---------- */
+html.matte { --lg-sheen: transparent; --lg-sat: 1; }
+html.matte .lg { -webkit-backdrop-filter: blur(var(--lg-blur)); backdrop-filter: blur(var(--lg-blur)); }
+html.matte .lg::after, html.matte .spec::after { display: none; }                 /* no top sheen, no pointer glint */
+html.matte .lg::before { background: rgba(255,255,255,.14); }                       /* even hairline edge instead of a bright rim */
+html.matte .lg-bar::before, html.matte .seg::before { background: rgba(13,43,45,.13); }
+html.matte[data-theme="dark"] .lg-bar::before, html.matte[data-theme="dark"] .seg::before { background: rgba(255,255,255,.12); }
+@media (prefers-color-scheme: dark) { html.matte:not([data-theme="light"]) .lg-bar::before, html.matte:not([data-theme="light"]) .seg::before { background: rgba(255,255,255,.12); } }
+html.matte .btn-solid { box-shadow: none; }
+html.matte .btn-solid:hover { filter: none; background: color-mix(in srgb, var(--brand) 86%, #000); }
+html.matte .mcta { background: var(--brand); -webkit-backdrop-filter: none; backdrop-filter: none; }   /* solid brand green, no see-through shine */

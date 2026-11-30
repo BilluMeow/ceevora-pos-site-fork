@@ -573,3 +573,25 @@ render();
     if (!all) grid.scrollIntoView({ block: "start" });
   };
 }
+
+// Screenshot tabs: one row that scrolls sideways with < > buttons (no scrollbar); each arrow shows only when there is more that way
+{
+  const row = $("#galTabs"), L = $("#tabsL"), R = $("#tabsR");
+  const update = () => {
+    const max = row.scrollWidth - row.clientWidth, x = row.scrollLeft;  // RTL: x runs from 0 down to -max
+    const rtl = getComputedStyle(row).direction === "rtl";
+    const lo = rtl ? -max : 0, hi = rtl ? 0 : max;
+    L.classList.toggle("on", x > lo + 2);
+    R.classList.toggle("on", x < hi - 2);
+  };
+  L.onclick = () => row.scrollBy({ left: -row.clientWidth * 0.7, behavior: "smooth" });
+  R.onclick = () => row.scrollBy({ left: row.clientWidth * 0.7, behavior: "smooth" });
+  row.addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
+  // keep the chosen tab in view when the gallery's own arrows move it
+  new MutationObserver(() => { const b = row.querySelector('[aria-selected="true"]'); if (!b) return;
+    const rb = b.getBoundingClientRect(), rr = row.getBoundingClientRect();
+    row.scrollBy({ left: rb.left + rb.width / 2 - (rr.left + rr.width / 2), behavior: "smooth" }); })
+    .observe(row, { subtree: true, attributeFilter: ["aria-selected"] });
+}

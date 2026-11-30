@@ -707,3 +707,17 @@ html.matte .mcta { background: var(--brand); -webkit-backdrop-filter: none; back
 .tabs { flex-wrap: wrap; overflow: visible; padding-inline-end: 0; -webkit-mask-image: none; mask-image: none; }
 [dir="rtl"] .tabs { -webkit-mask-image: none; mask-image: none; }
 @media (max-width: 520px) { .tabs { gap: 6px; } .tabs button { padding: 7px 12px; font-size: .85rem; } }
+/* Screenshot tabs (supersedes the wrap rule above): one sideways row, no scrollbar, round < > buttons over faded edges */
+.tabbar { position: relative; margin-bottom: 18px; }
+.tabbar .tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0; padding: 2px 0 2px; scrollbar-width: none; scroll-behavior: smooth; overscroll-behavior-x: contain; }
+.tabbar .tabs::-webkit-scrollbar { display: none; }
+.tabs-arrow { position: absolute; top: 50%; z-index: 2; width: 38px; height: 38px; transform: translateY(-50%); opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  box-shadow: 0 6px 16px -8px rgba(2,20,22,.45); }
+.tabs-arrow.on { opacity: 1; pointer-events: auto; }
+.tabs-l { left: 0; } .tabs-r { right: 0; }
+/* soft fade under each arrow so cut-off tabs slide behind it */
+.tabbar::before, .tabbar::after { content: ""; position: absolute; top: 0; bottom: 0; width: 64px; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .2s ease; }
+.tabbar::before { left: 0; background: linear-gradient(to right, var(--paper-2), transparent); }
+.tabbar::after { right: 0; background: linear-gradient(to left, var(--paper-2), transparent); }
+.tabbar:has(.tabs-l.on)::before, .tabbar:has(.tabs-r.on)::after { opacity: 1; }
+@media (hover: hover) { .tabs-arrow:hover { border-color: var(--accent-ink); color: var(--accent-ink); } }

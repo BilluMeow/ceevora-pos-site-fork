@@ -113,7 +113,7 @@ function render() {
   const other = lang === "ar" ? "en" : "ar";
   $("#langBtn").lang = other;
   const fl = $("#langFlag"), ca = other === "en";
-  fl.src = `${ROOT}assets/flags/${ca ? "ca" : "sa"}.webp`; // 320px-wide masters, drawn at ~28px, so they stay sharp on any screen
+  fl.src = `${ROOT}assets/flags/${ca ? "ca" : "sa"}.svg`; // vector, so the Saudi calligraphy stays sharp at any screen density
   fl.width = ca ? 32 : 27; fl.height = ca ? 16 : 18;
   $("#langLabel").textContent = STR[other].lang_full;
   fillCountries();

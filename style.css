@@ -730,3 +730,4 @@ html.matte .mcta { background: var(--brand); -webkit-backdrop-filter: none; back
 .tabbar::before { left: 52px; } .tabbar::after { right: 52px; }
 .tabbar::before, .tabbar::after { width: 40px; }
 @media (max-width: 520px) { .tabs-arrow { width: 36px; height: 36px; } .tabbar { gap: 6px; } .tabbar::before { left: 42px; } .tabbar::after { right: 42px; } }
+#langFlag { object-fit: cover; }   /* SVG flags are 4:3; crop to the 3:2 slot */

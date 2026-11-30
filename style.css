@@ -731,3 +731,6 @@ html.matte .mcta { background: var(--brand); -webkit-backdrop-filter: none; back
 .tabbar::before, .tabbar::after { width: 40px; }
 @media (max-width: 520px) { .tabs-arrow { width: 36px; height: 36px; } .tabbar { gap: 6px; } .tabbar::before { left: 42px; } .tabbar::after { right: 42px; } }
 #langFlag { object-fit: cover; }   /* SVG flags are 4:3; crop to the 3:2 slot */
+/* Flags: files are 3:2 like the slot, so nothing letterboxes; the hairline sits on the flag edge, not around it */
+.lang img, .lang.lang-big img, .lang:not(.lang-big) img, #langFlag { width: 24px; height: 16px; object-fit: fill; border-radius: 3px; box-shadow: none; outline: 1px solid rgba(0,0,0,.12); outline-offset: -1px; }
+.lang.lang-big img { width: 27px; height: 18px; }

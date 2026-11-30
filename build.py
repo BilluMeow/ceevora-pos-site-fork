@@ -5,7 +5,7 @@ Run after editing strings or index.html:  python build.py
 import html, json, re
 from pathlib import Path
 
-SITE = "https://notyousha.github.io/ceevora-pos-site/"
+SITE = "https://ceevora.com/"
 STR = json.loads(open("strings.js", encoding="utf-8").read().split("=", 1)[1].rstrip().rstrip(";"))
 AR_W = (960, 1600, 2400, 3840)
 
@@ -55,6 +55,10 @@ def ar_img(m):
     return tag.replace('data-l="en"', 'data-l="ar"')
 ar = re.sub(r'<img\b[^>]*\bsrc="assets/cevora-(\w+?)(?:-960)?\.webp"[^>]*>', ar_img, ar)
 
+
+# Arabic film on the Arabic page
+ar = ar.replace('embed/eZoAXbNy2o8?playsinline=1&amp;rel=0&amp;hl=en" title="Ceevora POS tour"', 'embed/uksfEbsd5pk?playsinline=1&amp;rel=0&amp;hl=ar" title="شاهد سيڤورا POS أثناء العمل"')
+assert 'uksfEbsd5pk?playsinline' in ar, "Arabic video embed not set"
 
 # one folder down: prefix every relative URL with ../ (in-page #anchors, absolute and data: URLs untouched)
 def up(u):

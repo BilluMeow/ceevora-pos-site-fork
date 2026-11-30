@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://notyousha.github.io/ceevora-pos-site/</loc><lastmod>2026-11-28</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://notyousha.github.io/ceevora-pos-site/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://notyousha.github.io/ceevora-pos-site/ar/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://notyousha.github.io/ceevora-pos-site/"/>
-    <image:image><image:loc>https://notyousha.github.io/ceevora-pos-site/assets/cevora-terminal.webp</image:loc></image:image>
-    <image:image><image:loc>https://notyousha.github.io/ceevora-pos-site/assets/cevora-dashboard.webp</image:loc></image:image>
-    <image:image><image:loc>https://notyousha.github.io/ceevora-pos-site/assets/cevora-products.webp</image:loc></image:image>
-    <image:image><image:loc>https://notyousha.github.io/ceevora-pos-site/assets/cevora-stock.webp</image:loc></image:image>
-    <image:image><image:loc>https://notyousha.github.io/ceevora-pos-site/assets/cevora-promotions.webp</image:loc></image:image>
-    <image:image><image:loc>https://notyousha.github.io/ceevora-pos-site/assets/cevora-transaction_history.webp</image:loc></image:image>
-    <image:image><image:loc>https://notyousha.github.io/ceevora-pos-site/assets/video/ceevora-en-poster.jpg</image:loc></image:image>
+  <url><loc>https://ceevora.com/</loc><lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceevora.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ceevora.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceevora.com/"/>
+    <image:image><image:loc>https://ceevora.com/assets/cevora-terminal.webp</image:loc></image:image>
+    <image:image><image:loc>https://ceevora.com/assets/cevora-dashboard.webp</image:loc></image:image>
+    <image:image><image:loc>https://ceevora.com/assets/cevora-products.webp</image:loc></image:image>
+    <image:image><image:loc>https://ceevora.com/assets/cevora-stock.webp</image:loc></image:image>
+    <image:image><image:loc>https://ceevora.com/assets/cevora-promotions.webp</image:loc></image:image>
+    <image:image><image:loc>https://ceevora.com/assets/cevora-transaction_history.webp</image:loc></image:image>
+    <image:image><image:loc>https://ceevora.com/assets/video/ceevora-en-poster.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://notyousha.github.io/ceevora-pos-site/ar/</loc><lastmod>2026-11-28</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://notyousha.github.io/ceevora-pos-site/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://notyousha.github.io/ceevora-pos-site/ar/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://notyousha.github.io/ceevora-pos-site/"/>
-    <image:image><image:loc>https://notyousha.github.io/ceevora-pos-site/assets/ar/cevora-terminal-2400.webp</image:loc></image:image>
-    <image:image><image:loc>https://notyousha.github.io/ceevora-pos-site/assets/ar/cevora-dashboard-2400.webp</image:loc></image:image>
-    <image:image><image:loc>https://notyousha.github.io/ceevora-pos-site/assets/ar/cevora-products-2400.webp</image:loc></image:image>
-    <image:image><image:loc>https://notyousha.github.io/ceevora-pos-site/assets/ar/cevora-stock-2400.webp</image:loc></image:image>
-    <image:image><image:loc>https://notyousha.github.io/ceevora-pos-site/assets/ar/cevora-promotions-2400.webp</image:loc></image:image>
-    <image:image><image:loc>https://notyousha.github.io/ceevora-pos-site/assets/ar/cevora-transaction_history-2400.webp</image:loc></image:image>
-    <image:image><image:loc>https://notyousha.github.io/ceevora-pos-site/assets/video/ceevora-ar-poster.jpg</image:loc></image:image>
+  <url><loc>https://ceevora.com/ar/</loc><lastmod>2026-11-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ceevora.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://ceevora.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ceevora.com/"/>
+    <image:image><image:loc>https://ceevora.com/assets/ar/cevora-terminal-2400.webp</image:loc></image:image>
+    <image:image><image:loc>https://ceevora.com/assets/ar/cevora-dashboard-2400.webp</image:loc></image:image>
+    <image:image><image:loc>https://ceevora.com/assets/ar/cevora-products-2400.webp</image:loc></image:image>
+    <image:image><image:loc>https://ceevora.com/assets/ar/cevora-stock-2400.webp</image:loc></image:image>
+    <image:image><image:loc>https://ceevora.com/assets/ar/cevora-promotions-2400.webp</image:loc></image:image>
+    <image:image><image:loc>https://ceevora.com/assets/ar/cevora-transaction_history-2400.webp</image:loc></image:image>
+    <image:image><image:loc>https://ceevora.com/assets/video/ceevora-ar-poster.jpg</image:loc></image:image>
   </url>
 </urlset>

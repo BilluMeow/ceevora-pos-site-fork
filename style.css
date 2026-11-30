@@ -160,11 +160,8 @@ h3 { font-size: 1.08rem; }
 .card p { margin: 0; color: var(--ink-2); font-size: .96rem; }
 
 .video-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; align-items: center; }
-.video-card { display: block; width: 100%; padding: 10px; border: 0; border-radius: var(--radius); cursor: pointer; }
-.video-card img { border-radius: 14px; filter: brightness(.75); }
-.play { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; z-index: 3; transition: transform .2s ease; }
-.video-card:hover .play { transform: scale(1.07); }
-.soon { display: inline-block; font-size: .92rem; color: var(--mint); }
+.video-card { display: block; width: 100%; padding: 10px; border: 0; border-radius: var(--radius); }
+.video-card iframe { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; background: #000; }
 @media (max-width: 860px) { .video-grid { grid-template-columns: 1fr; } }
 
 .flow { padding: 0; margin: 0 0 16px; list-style: none; counter-reset: f; display: grid; gap: 10px; }
@@ -224,8 +221,6 @@ details p { margin: 0 0 18px; color: var(--ink-2); }
 .viewer { border: 0; padding: 0; background: transparent; width: min(1280px, 94vw); max-height: 92vh; overflow: visible; }
 .viewer::backdrop { background: rgba(3, 18, 20, .82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .viewer img { border-radius: 14px; width: 100%; max-height: 88vh; object-fit: contain; background: #fff; }
-.viewer iframe, .viewer video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; background: #000; }
-.viewer video:fullscreen { border-radius: 0; }
 .viewer .close { position: absolute; top: -54px; inset-inline-end: 0; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
@@ -272,12 +267,10 @@ details p { margin: 0 0 18px; color: var(--ink-2); }
   .hero h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
 }
 .foot { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
-@media (hover: none) { .video-card:hover .play { transform: none; } }
 
 /* iOS Safari ignores border-radius on backdrop-filter (worst while the button scales), so the blur leaked past
    the pill as square corners. Clip the glass buttons to their own shape. */
 .lg-btn { clip-path: inset(0 round 999px); --lg-shadow: none; }
-.play { clip-path: circle(50%); }
 .lg-btn.btn { border: 0; }
 
 /* ---------- motion ---------- */
@@ -483,7 +476,6 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .zatca { --lg-r: 28px; }
 .form, .qcard { --lg-r: 26px; }
 .cookie { --lg-r: 20px; }
-.play { clip-path: circle(50%) !important; }
 @media (max-width: 520px) { .seg { --lg-r: 24px; } }
 /* small pills: an even, complete outline (the fading rim read as a broken edge at this size) */
 .lg-chip-pill, .lg-btn, .seg { --lg-rim-hi: rgba(255,255,255,.6); --lg-rim-lo: rgba(255,255,255,.34); }
@@ -622,17 +614,6 @@ html { scrollbar-color: color-mix(in srgb, var(--ink-2) 60%, transparent) var(--
   .plans tbody th, .plans thead th:first-child, .plans tfoot td:first-child { position: sticky; inset-inline-start: 0; z-index: 1; min-width: 150px; background: var(--paper); box-shadow: 1px 0 0 var(--line); }
   [dir="rtl"] .plans tbody th { box-shadow: -1px 0 0 var(--line); }
   .plans th, .plans td { padding: 12px 10px; }
-}
-
-/* iPhone film player: Safari can't rotate the screen, so the film fills it sideways and straightens when the phone is turned */
-html.film-lock, html.film-lock body { overflow: hidden; }
-.viewer.film-full { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; background: #000; }
-.viewer.film-full::backdrop { background: #000; }
-.viewer.film-full video { position: fixed; top: 50%; left: 50%; width: 100vh; width: 100dvh; height: 100vw; aspect-ratio: auto; max-width: none; border-radius: 0; object-fit: contain; transform: translate(-50%, -50%) rotate(90deg); }
-.viewer.film-full .close { position: fixed; top: 14px; right: 14px; inset-inline-end: auto; z-index: 2; transform: rotate(90deg); }
-@media (orientation: landscape) {
-  .viewer.film-full video { width: 100vw; height: 100vh; height: 100dvh; transform: translate(-50%, -50%); }
-  .viewer.film-full .close { transform: none; }
 }
 
 /* Scrolled top bar: solid and outlined so it stands apart from white sections (light) and dark ones (dark); nothing shows through */

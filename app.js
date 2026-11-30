@@ -1,6 +1,5 @@
 // Settings live in config.js.
 const CFG = window.CEEVORA || {};
-const videoId = () => (lang === "ar" && CFG.youtubeIdAr) || CFG.youtubeId || CFG.youtubeIdAr || "";
 
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -162,50 +161,6 @@ viewer.onclick = (e) => { if (e.target === viewer || e.target.closest(".close"))
 $("#galImgBtn").onclick = () => { const k = $("#galImg").dataset.k;
   openViewer(`<div class="shotwrap"><img src="${img(k)}" srcset="${srcset(k, true)}" sizes="(max-width: 700px) 260vw, 94vw" alt="${$("#galImg").alt}"></div>`); };
 
-// Marketing film. Self-hosted MP4 (1080p; 720p on slow or data-saver connections). On phones it opens full screen and,
-// where the browser allows it (Android), turns to landscape. iPhone Safari can neither go full screen with page elements
-// nor rotate the screen, so there the player fills the screen with the film already turned sideways (straightens if the phone is turned).
-const film = () => CFG.video && ROOT + (CFG.video[lang] || CFG.video.en);
-const isPhone = () => matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 820;
-const slowNet = () => { const c = navigator.connection; return !!c && (c.saveData || /2g$/.test(c.effectiveType || "")); };
-function playFilm() {
-  const base = film();
-  openViewer(`<video controls playsinline preload="auto" poster="${base}-poster.jpg" src="${base}-${slowNet() ? 720 : 1080}.mp4"></video>`);
-  const v = $("#viewerBody video");
-  v.play().catch(() => {});
-  // Full HD first; if it stalls twice on a slow line, drop to 720p from the same second
-  let stalls = 0;
-  v.addEventListener("waiting", () => {
-    if (v.currentTime < 0.5 || !v.src.endsWith("-1080.mp4") || ++stalls < 2) return;
-    const t = v.currentTime; v.src = `${base}-720.mp4`; v.currentTime = t; v.play().catch(() => {});
-  });
-  if (!isPhone()) return;
-  if (/iPhone|iPod/.test(navigator.userAgent) || (!v.requestFullscreen && !v.webkitRequestFullscreen)) {  // iPhone
-    const root = document.documentElement;
-    viewer.classList.add("film-full"); root.classList.add("film-lock");
-    viewer.addEventListener("close", () => { viewer.classList.remove("film-full"); root.classList.remove("film-lock"); }, { once: true });
-    v.addEventListener("ended", () => viewer.close(), { once: true });
-    return;
-  }
-  const fs = v.requestFullscreen ? v.requestFullscreen({ navigationUI: "hide" }) : v.webkitRequestFullscreen ? v.webkitRequestFullscreen() : null;
-  if (fs && fs.then) fs.then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {})).catch(() => {});
-  // leaving full screen on a phone closes the player too
-  const done = () => { if (!document.fullscreenElement && !document.webkitFullscreenElement) { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); viewer.close(); } };
-  document.addEventListener("fullscreenchange", done);
-  viewer.addEventListener("close", () => document.removeEventListener("fullscreenchange", done), { once: true });
-}
-if (film()) {
-  $("#videoSoon").hidden = true;
-  $("#videoBtn").onclick = playFilm;
-  $("#watchBtn").onclick = (e) => { e.preventDefault(); playFilm(); };
-} else if (CFG.youtubeId || CFG.youtubeIdAr) {
-  $("#videoSoon").hidden = true;
-  $("#videoBtn").onclick = () => openViewer(
-    `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId())}?autoplay=1&rel=0&hl=${lang}&cc_load_policy=1" title="Ceevora POS tour" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`);
-} else {
-  $("#videoBtn").onclick = () => $("#contact").scrollIntoView({ behavior: "smooth" });
-}
-
 // ZATCA button pre-fills the notes field.
 document.querySelectorAll("[data-note]").forEach((a) => a.addEventListener("click", () => {
   const n = $("#demoForm").notes;
@@ -280,7 +235,8 @@ form.onsubmit = async (e) => {
     return;
   }
   const digits = form.phone.value.replace(/[^0-9]/g, "").replace(/^0+/, "");
-  if (!(PHONE_LEN[form.country.value] || [7, 8, 9, 10, 11, 12]).includes(digits.length)) {
+  if (!(PHONE_LEN[form.country.value] || [7, 8, 9, 10, 11, 12]).includes(digits.length) ||
+      form.dial.value.length - 1 + digits.length > 15) {
     $("#formErr").textContent = `${t("field_phone")}: ${t("phoneHint").replace("50 123 4567", COUNTRIES[form.country.value].eg)}`;
     form.phone.focus();
     return;
@@ -292,14 +248,26 @@ form.onsubmit = async (e) => {
   btn.disabled = true;
   btn.textContent = t("sending");
   try {
-    // FormSubmit forwards the request to EMAIL. The first ever submission sends an activation link to that inbox.
-    const r = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+    const r = await fetch("/api/contact", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ ...data, _subject: `Ceevora POS demo request: ${data.Company}`, _replyto: data.Email, _template: "table", _captcha: "false" }),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        company: data.Company,
+        name: data.Name,
+        email: data.Email,
+        phone: `${form.dial.value} ${digits}`,
+        country: data.Country,
+        city: data.City,
+        locations: String(Number(data.Locations)),
+        terminals: String(Number(data["POS terminals"])),
+        notes: form.notes.value.trim(),
+        contactBy: data["Contact by"],
+        preferredTime: data["Preferred time"],
+        language: data["Site language"],
+        source: data["Came from"].replace(/[\r\n]/g, " ").slice(0, 1000),
+      }),
     });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok || String(j.success) !== "true") throw new Error(j.message || r.status);
+    if (r.status !== 204) throw new Error(`Demo request failed (${r.status})`);
     form.hidden = true;
     $("#sentBox").hidden = false;
     showCalendar(form.when.value);
@@ -327,7 +295,7 @@ if (!reduceMotion && "IntersectionObserver" in window) {
   document.querySelectorAll("[data-r]").forEach((el) => io.observe(el));
 
   // Specular highlight follows the pointer on glass controls (written per element, never on :root).
-  document.querySelectorAll(".lg-btn, .video-card, .zatca, .form, .hero-shot").forEach((el) => {
+  document.querySelectorAll(".lg-btn, .zatca, .form, .hero-shot").forEach((el) => {
     el.classList.add("spec");
     el.addEventListener("pointermove", (e) => {
       const r = el.getBoundingClientRect();

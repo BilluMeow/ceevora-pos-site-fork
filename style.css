@@ -678,3 +678,6 @@ html.matte .mcta { background: var(--brand); -webkit-backdrop-filter: none; back
 .js .lg[data-r] { opacity: 1; }
 /* Fixed glass bars get their own layer so the blur is not re-rasterised in strips while the page scrolls (iPhone + Chrome) */
 .nav, .mcta.show { transform: translateZ(0); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+/* Big in-page glass panels sit on plain section backgrounds, so live blur showed almost nothing yet was redrawn on every
+   scroll (the flicker on ZATCA, quote and demo-form panels). They keep the glass tint, rim and sheen, without a backdrop. */
+.zatca, .qcard, .form, .video-card, .hero-shot { -webkit-backdrop-filter: none; backdrop-filter: none; clip-path: none; box-shadow: none; }

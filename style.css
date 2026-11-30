@@ -662,3 +662,19 @@ html.matte[data-theme="dark"] .lg-bar::before, html.matte[data-theme="dark"] .se
 html.matte .btn-solid { box-shadow: none; }
 html.matte .btn-solid:hover { filter: none; background: color-mix(in srgb, var(--brand) 86%, #000); }
 html.matte .mcta { background: var(--brand); -webkit-backdrop-filter: none; backdrop-filter: none; }   /* solid brand green, no see-through shine */
+
+/* ---------- 29 Nov: dark mode has no white edges on glass; nothing flickers while scrolling ---------- */
+/* Dark: glass keeps its rounded shape and blur but loses the white rim, the white ring on the scrolled bar and most of the top sheen */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .lg::before { display: none; }
+  :root:not([data-theme="light"]) { --lg-sheen: rgba(255,255,255,.06); }
+  :root:not([data-theme="light"]) .nav.scrolled { --lg-shadow: 0 14px 30px -12px rgba(0,0,0,.7); }
+}
+:root[data-theme="dark"] .lg::before { display: none; }
+:root[data-theme="dark"] { --lg-sheen: rgba(255,255,255,.06); }
+:root[data-theme="dark"] .nav.scrolled { --lg-shadow: 0 14px 30px -12px rgba(0,0,0,.7); }
+
+/* Glass panels slide in without fading: blur under a fading element is redrawn differently, then snaps (the flicker) */
+.js .lg[data-r] { opacity: 1; }
+/* Fixed glass bars get their own layer so the blur is not re-rasterised in strips while the page scrolls (iPhone + Chrome) */
+.nav, .mcta.show { transform: translateZ(0); -webkit-backface-visibility: hidden; backface-visibility: hidden; }

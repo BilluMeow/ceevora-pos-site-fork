@@ -152,18 +152,6 @@ $("#typeTabs").onkeydown = (e) => {
   showType(next);
   $(`#typeTabs [data-type="${next}"]`).focus();
 };
-// First time the section scrolls into view, glide through every type once so visitors see they are buttons.
-if (!reduceMotion && "IntersectionObserver" in window) {
-  const order = ["cafe", "bakery", "restaurant", "retail", "cafe"];
-  const seen = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    seen.disconnect();
-    let i = 0;
-    typeTour = setInterval(() => { if (++i >= order.length) return stopTour(); showType(order[i]); }, 1300);
-  }, { threshold: 0.6 });
-  seen.observe($("#typeTabs"));
-  ["pointerdown", "keydown", "wheel", "touchstart"].forEach((ev) => $("#types").addEventListener(ev, stopTour, { passive: true }));
-}
 
 // Viewer dialog: zoomed screenshot or the video.
 const viewer = $("#viewer");

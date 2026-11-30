@@ -283,7 +283,7 @@ details p { margin: 0 0 18px; color: var(--ink-2); }
   .hero-side > * { animation: rise .8s .22s cubic-bezier(.2,.7,.2,1) both; }
   .hero-side > .ctas { animation-delay: .32s; }
   .hero-shot { animation: rise 1s .38s cubic-bezier(.2,.7,.2,1) both; }
-  .hero-shot img { transform: perspective(1400px) rotateX(var(--tilt, 0deg)); transform-origin: 50% 100%; will-change: transform; }
+  .hero-shot img { transform: perspective(1400px) rotateX(var(--tilt, 10deg)); transform-origin: 50% 100%; will-change: transform; }
   .blobs i { animation: drift 18s ease-in-out infinite; }
   .blobs i:nth-child(2) { animation-duration: 23s; animation-direction: reverse; }
   .blobs i:nth-child(3) { animation-duration: 27s; }
@@ -703,3 +703,7 @@ html.matte .mcta { background: var(--brand); -webkit-backdrop-filter: none; back
 @media (min-width: 861px) { #contact .two > div:first-child { position: sticky; top: 110px; align-self: start; } }
 /* clip (not hidden) still trims the glow but keeps position: sticky working inside these sections */
 .hero, .dark, .zatca-sec { overflow: clip; }
+/* Screenshot tabs: wrap onto more lines instead of a sideways-scrolling row (hard to scroll with a mouse or thumb) */
+.tabs { flex-wrap: wrap; overflow: visible; padding-inline-end: 0; -webkit-mask-image: none; mask-image: none; }
+[dir="rtl"] .tabs { -webkit-mask-image: none; mask-image: none; }
+@media (max-width: 520px) { .tabs { gap: 6px; } .tabs button { padding: 7px 12px; font-size: .85rem; } }

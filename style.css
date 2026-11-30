@@ -721,3 +721,12 @@ html.matte .mcta { background: var(--brand); -webkit-backdrop-filter: none; back
 .tabbar::after { right: 0; background: linear-gradient(to left, var(--paper-2), transparent); }
 .tabbar:has(.tabs-l.on)::before, .tabbar:has(.tabs-r.on)::after { opacity: 1; }
 @media (hover: hover) { .tabs-arrow:hover { border-color: var(--accent-ink); color: var(--accent-ink); } }
+/* Tabs v2: both arrows always visible beside the row (dimmed at the ends), so it reads as a carousel at a glance */
+.tabbar { display: flex; align-items: center; gap: 10px; }
+.tabbar .tabs { flex: 1; min-width: 0; }
+.tabs-arrow { position: static; transform: none; flex: none; width: 42px; height: 42px; opacity: .35; pointer-events: none;
+  background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 4px 12px -6px rgba(2,20,22,.35); }
+.tabs-arrow.on { opacity: 1; pointer-events: auto; background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.tabbar::before { left: 52px; } .tabbar::after { right: 52px; }
+.tabbar::before, .tabbar::after { width: 40px; }
+@media (max-width: 520px) { .tabs-arrow { width: 36px; height: 36px; } .tabbar { gap: 6px; } .tabbar::before { left: 42px; } .tabbar::after { right: 42px; } }

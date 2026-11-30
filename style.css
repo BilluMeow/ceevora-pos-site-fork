@@ -662,3 +662,33 @@ html.matte .mcta { background: var(--brand); -webkit-backdrop-filter: none; back
 /* Big in-page glass panels sit on plain section backgrounds, so live blur showed almost nothing yet was redrawn on every
    scroll (the flicker on ZATCA, quote and demo-form panels). They keep the glass tint, rim and sheen, without a backdrop. */
 .zatca, .qcard, .form, .video-card, .hero-shot { -webkit-backdrop-filter: none; backdrop-filter: none; clip-path: none; box-shadow: none; }
+
+/* ---------- 29 Nov design pass ---------- */
+/* Hero on phones: show the top-left of the dashboard larger (today's sales, chart) instead of the whole screen at unreadable size */
+@media (max-width: 600px) {
+  .hero-shot img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 0 0; }
+  [dir="rtl"] .hero-shot img { object-position: 100% 0; }
+  .trust li:nth-child(2), .trust li:nth-child(5) { display: none; }   /* three chips, not a pile of five */
+}
+/* Modules: phones list six, the rest behind one button */
+.mods-more { display: none; }
+@media (max-width: 720px) {
+  #modGrid:not(.all) > :nth-child(n+7) { display: none; }
+  .mods-more { display: block; margin-top: 18px; font: inherit; font-weight: 600; color: var(--accent-ink); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 11px 20px; cursor: pointer; }
+}
+/* Hardware: a plain list, not things that look tappable */
+.pills { gap: 10px 22px; }
+.pills li { padding: 0; background: none; border: 0; border-radius: 0; display: flex; align-items: center; gap: 8px; }
+.pills li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-ink); flex: none; }
+/* Steps: number beside the title, less empty card */
+.steps li { padding: 18px 20px; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 4px; }
+.steps li::before { grid-row: span 2; font-size: 1.35rem; line-height: 1.2; }
+/* Demo form: shop details folded away */
+.form .more { border-top: 1px solid rgba(255,255,255,.14); padding-top: 12px; display: grid; gap: 14px; }
+.form .more[open] { padding-bottom: 2px; }
+.form .more summary { cursor: pointer; font-weight: 600; color: #8fe3c6; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.form .more summary::-webkit-details-marker { display: none; }
+.form .more summary::after { color: #8fe3c6; }
+.form .more > * + * { margin-top: 14px; }
+/* Footer: the share button and the copyright each get their own line */
+.copy { flex-direction: column; align-items: flex-start; gap: 14px; }

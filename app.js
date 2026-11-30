@@ -258,8 +258,8 @@ form.onsubmit = async (e) => {
         phone: `${form.dial.value} ${digits}`,
         country: data.Country,
         city: data.City,
-        locations: String(Number(data.Locations)),
-        terminals: String(Number(data["POS terminals"])),
+        locations: data.Locations || "",
+        terminals: data["POS terminals"] || "",
         notes: form.notes.value.trim(),
         contactBy: data["Contact by"],
         preferredTime: data["Preferred time"],
@@ -382,7 +382,7 @@ function renderQuote() {
   const q = quoteState();
   $("#qlines").innerHTML = [
     t("type_" + q.type),
-    t("q_shops_n").replace("{n}", q.shops) + " · " + t("q_terms_n").replace("{n}", q.terms),
+    (q.shops == 1 ? t("q_shops_1") : t("q_shops_n").replace("{n}", q.shops)) + " · " + (q.terms == 1 ? t("q_terms_1") : t("q_terms_n").replace("{n}", q.terms)),
     t("q_core"),
     ...q.mods.map((m) => "+ " + t("qm_" + m)),
   ].map((x) => `<li>${x}</li>`).join("");
@@ -411,6 +411,7 @@ $("#qcta").addEventListener("click", () => {
   const q = quoteState();
   form.locations.value = q.shops;
   form.terminals.value = q.terms;
+  $("#formMore").open = true;
   const line = `${STR.en["type_" + q.type]}; modules: ${q.mods.map((m) => STR.en["qm_" + m]).join(", ") || "core POS only"}`;
   form.notes.value = form.notes.value.replace(/^.*modules: .*$/m, "").trim();
   form.notes.value = (form.notes.value ? form.notes.value + "\n" : "") + line;
@@ -561,3 +562,14 @@ $("#shareBtn").onclick = async () => {
 };
 
 render();
+
+// Modules: phones show the first six, the rest on tap
+{
+  const grid = $("#modGrid"), more = $("#modsMore");
+  more.onclick = () => {
+    const all = grid.classList.toggle("all");
+    more.setAttribute("aria-expanded", all);
+    more.dataset.t = all ? "mods_less" : "mods_more"; more.textContent = t(more.dataset.t);
+    if (!all) grid.scrollIntoView({ block: "start" });
+  };
+}

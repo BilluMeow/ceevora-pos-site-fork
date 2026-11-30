@@ -41,8 +41,8 @@ ar = ar.replace('<html lang="en" dir="ltr">', '<html lang="ar" dir="rtl" data-ro
 ar = re.sub(r"<title>[^<]*</title>", f"<title>{html.escape(A['siteTitle'], quote=False)}</title>", ar, count=1)
 for attr, name, val in [("name", "description", A["metaDesc"]), ("property", "og:title", A["siteTitle"]), ("property", "og:description", A["metaDesc"]),
                         ("name", "twitter:title", A["siteTitle"]), ("name", "twitter:description", A["metaDesc"]), ("property", "og:url", SITE + "ar/"),
-                        ("property", "og:locale", "ar_SA"), ("property", "og:locale:alternate", "en_US"), ("property", "og:image", SITE + "assets/og-ar.jpg?v=2"),
-                        ("name", "twitter:image", SITE + "assets/og-ar.jpg?v=2"), ("property", "og:image:alt", "شاشة الكاشير ولوحة التحكم في سيڤورا POS")]:
+                        ("property", "og:locale", "ar_SA"), ("property", "og:locale:alternate", "en_US"), ("property", "og:image", SITE + "assets/og-ar.jpg?v=3"),
+                        ("name", "twitter:image", SITE + "assets/og-ar.jpg?v=3"), ("property", "og:image:alt", "شاشة الكاشير ولوحة التحكم في سيڤورا POS")]:
     ar = meta(ar, attr, name, val)
 ar = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{SITE}ar/">', ar)
 

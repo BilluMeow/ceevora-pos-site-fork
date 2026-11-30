@@ -2,8 +2,8 @@
 
 > Ceevora POS (Arabic: سيڤورا POS) is a cloud point of sale and back-office system for cafés, bakeries and donut shops, restaurants and specialty retail in Saudi Arabia and the Middle East. It runs on Windows and Android POS devices, in Arabic (right to left) and English.
 
-Website (English): https://notyousha.github.io/ceevora-pos-site/
-Website (Arabic): https://notyousha.github.io/ceevora-pos-site/ar/
+Website (English): https://ceevora.com/
+Website (Arabic): https://ceevora.com/ar/
 Contact and demo requests: info@ceevora.com
 Pricing: quoted per business after a demo (no public price list).
 
@@ -28,5 +28,5 @@ Pricing: quoted per business after a demo (no public price list).
 
 ## Media
 
-- Product tour video (English, 88 s): https://notyousha.github.io/ceevora-pos-site/assets/video/ceevora-en-1080.mp4
-- Product tour video (Arabic, 104 s): https://notyousha.github.io/ceevora-pos-site/assets/video/ceevora-ar-1080.mp4
+- Product tour video (English, 88 s): https://youtu.be/eZoAXbNy2o8
+- Product tour video (Arabic, 104 s): https://youtu.be/uksfEbsd5pk

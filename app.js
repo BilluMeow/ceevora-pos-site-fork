@@ -1,6 +1,5 @@
 // Settings live in config.js.
 const CFG = window.CEEVORA || {};
-const videoId = () => (lang === "ar" && CFG.youtubeIdAr) || CFG.youtubeId || CFG.youtubeIdAr || "";
 
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -114,7 +113,7 @@ function render() {
   const other = lang === "ar" ? "en" : "ar";
   $("#langBtn").lang = other;
   const fl = $("#langFlag"), ca = other === "en";
-  fl.src = `${ROOT}assets/flags/${ca ? "ca" : "sa"}.webp`; // 320px-wide masters, drawn at ~28px, so they stay sharp on any screen
+  fl.src = `${ROOT}assets/flags/${ca ? "ca" : "sa"}.svg`; // vector, so the Saudi calligraphy stays sharp at any screen density
   fl.width = ca ? 32 : 27; fl.height = ca ? 16 : 18;
   $("#langLabel").textContent = STR[other].lang_full;
   fillCountries();
@@ -152,18 +151,6 @@ $("#typeTabs").onkeydown = (e) => {
   showType(next);
   $(`#typeTabs [data-type="${next}"]`).focus();
 };
-// First time the section scrolls into view, glide through every type once so visitors see they are buttons.
-if (!reduceMotion && "IntersectionObserver" in window) {
-  const order = ["cafe", "bakery", "restaurant", "retail", "cafe"];
-  const seen = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    seen.disconnect();
-    let i = 0;
-    typeTour = setInterval(() => { if (++i >= order.length) return stopTour(); showType(order[i]); }, 1300);
-  }, { threshold: 0.6 });
-  seen.observe($("#typeTabs"));
-  ["pointerdown", "keydown", "wheel", "touchstart"].forEach((ev) => $("#types").addEventListener(ev, stopTour, { passive: true }));
-}
 
 // Viewer dialog: zoomed screenshot or the video.
 const viewer = $("#viewer");
@@ -173,50 +160,6 @@ viewer.onclick = (e) => { if (e.target === viewer || e.target.closest(".close"))
 // Zoom view: the sharpest file the screen can use; on phones the screen opens large and scrolls sideways so the text is readable.
 $("#galImgBtn").onclick = () => { const k = $("#galImg").dataset.k;
   openViewer(`<div class="shotwrap"><img src="${img(k)}" srcset="${srcset(k, true)}" sizes="(max-width: 700px) 260vw, 94vw" alt="${$("#galImg").alt}"></div>`); };
-
-// Marketing film. Self-hosted MP4 (1080p; 720p on slow or data-saver connections). On phones it opens full screen and,
-// where the browser allows it (Android), turns to landscape. iPhone Safari can neither go full screen with page elements
-// nor rotate the screen, so there the player fills the screen with the film already turned sideways (straightens if the phone is turned).
-const film = () => CFG.video && ROOT + (CFG.video[lang] || CFG.video.en);
-const isPhone = () => matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 820;
-const slowNet = () => { const c = navigator.connection; return !!c && (c.saveData || /2g$/.test(c.effectiveType || "")); };
-function playFilm() {
-  const base = film();
-  openViewer(`<video controls playsinline preload="auto" poster="${base}-poster.jpg" src="${base}-${slowNet() ? 720 : 1080}.mp4"></video>`);
-  const v = $("#viewerBody video");
-  v.play().catch(() => {});
-  // Full HD first; if it stalls twice on a slow line, drop to 720p from the same second
-  let stalls = 0;
-  v.addEventListener("waiting", () => {
-    if (v.currentTime < 0.5 || !v.src.endsWith("-1080.mp4") || ++stalls < 2) return;
-    const t = v.currentTime; v.src = `${base}-720.mp4`; v.currentTime = t; v.play().catch(() => {});
-  });
-  if (!isPhone()) return;
-  if (/iPhone|iPod/.test(navigator.userAgent) || (!v.requestFullscreen && !v.webkitRequestFullscreen)) {  // iPhone
-    const root = document.documentElement;
-    viewer.classList.add("film-full"); root.classList.add("film-lock");
-    viewer.addEventListener("close", () => { viewer.classList.remove("film-full"); root.classList.remove("film-lock"); }, { once: true });
-    v.addEventListener("ended", () => viewer.close(), { once: true });
-    return;
-  }
-  const fs = v.requestFullscreen ? v.requestFullscreen({ navigationUI: "hide" }) : v.webkitRequestFullscreen ? v.webkitRequestFullscreen() : null;
-  if (fs && fs.then) fs.then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {})).catch(() => {});
-  // leaving full screen on a phone closes the player too
-  const done = () => { if (!document.fullscreenElement && !document.webkitFullscreenElement) { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); viewer.close(); } };
-  document.addEventListener("fullscreenchange", done);
-  viewer.addEventListener("close", () => document.removeEventListener("fullscreenchange", done), { once: true });
-}
-if (film()) {
-  $("#videoSoon").hidden = true;
-  $("#videoBtn").onclick = playFilm;
-  $("#watchBtn").onclick = (e) => { e.preventDefault(); playFilm(); };
-} else if (CFG.youtubeId || CFG.youtubeIdAr) {
-  $("#videoSoon").hidden = true;
-  $("#videoBtn").onclick = () => openViewer(
-    `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId())}?autoplay=1&rel=0&hl=${lang}&cc_load_policy=1" title="Ceevora POS tour" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`);
-} else {
-  $("#videoBtn").onclick = () => $("#contact").scrollIntoView({ behavior: "smooth" });
-}
 
 // ZATCA button pre-fills the notes field.
 document.querySelectorAll("[data-note]").forEach((a) => a.addEventListener("click", () => {
@@ -292,7 +235,8 @@ form.onsubmit = async (e) => {
     return;
   }
   const digits = form.phone.value.replace(/[^0-9]/g, "").replace(/^0+/, "");
-  if (!(PHONE_LEN[form.country.value] || [7, 8, 9, 10, 11, 12]).includes(digits.length)) {
+  if (!(PHONE_LEN[form.country.value] || [7, 8, 9, 10, 11, 12]).includes(digits.length) ||
+      form.dial.value.length - 1 + digits.length > 15) {
     $("#formErr").textContent = `${t("field_phone")}: ${t("phoneHint").replace("50 123 4567", COUNTRIES[form.country.value].eg)}`;
     form.phone.focus();
     return;
@@ -304,14 +248,26 @@ form.onsubmit = async (e) => {
   btn.disabled = true;
   btn.textContent = t("sending");
   try {
-    // FormSubmit forwards the request to EMAIL. The first ever submission sends an activation link to that inbox.
-    const r = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+    const r = await fetch("/api/contact", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ ...data, _subject: `Ceevora POS demo request: ${data.Company}`, _replyto: data.Email, _template: "table", _captcha: "false" }),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        company: data.Company,
+        name: data.Name,
+        email: data.Email,
+        phone: `${form.dial.value} ${digits}`,
+        country: data.Country,
+        city: data.City,
+        locations: data.Locations || "",
+        terminals: data["POS terminals"] || "",
+        notes: form.notes.value.trim(),
+        contactBy: data["Contact by"],
+        preferredTime: data["Preferred time"],
+        language: data["Site language"],
+        source: data["Came from"].replace(/[\r\n]/g, " ").slice(0, 1000),
+      }),
     });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok || String(j.success) !== "true") throw new Error(j.message || r.status);
+    if (r.status !== 204) throw new Error(`Demo request failed (${r.status})`);
     form.hidden = true;
     $("#sentBox").hidden = false;
     showCalendar(form.when.value);
@@ -339,7 +295,7 @@ if (!reduceMotion && "IntersectionObserver" in window) {
   document.querySelectorAll("[data-r]").forEach((el) => io.observe(el));
 
   // Specular highlight follows the pointer on glass controls (written per element, never on :root).
-  document.querySelectorAll(".lg-btn, .video-card, .zatca, .form, .hero-shot").forEach((el) => {
+  document.querySelectorAll(".lg-btn, .zatca, .form, .hero-shot").forEach((el) => {
     el.classList.add("spec");
     el.addEventListener("pointermove", (e) => {
       const r = el.getBoundingClientRect();
@@ -426,7 +382,7 @@ function renderQuote() {
   const q = quoteState();
   $("#qlines").innerHTML = [
     t("type_" + q.type),
-    t("q_shops_n").replace("{n}", q.shops) + " · " + t("q_terms_n").replace("{n}", q.terms),
+    (q.shops == 1 ? t("q_shops_1") : t("q_shops_n").replace("{n}", q.shops)) + " · " + (q.terms == 1 ? t("q_terms_1") : t("q_terms_n").replace("{n}", q.terms)),
     t("q_core"),
     ...q.mods.map((m) => "+ " + t("qm_" + m)),
   ].map((x) => `<li>${x}</li>`).join("");
@@ -455,6 +411,7 @@ $("#qcta").addEventListener("click", () => {
   const q = quoteState();
   form.locations.value = q.shops;
   form.terminals.value = q.terms;
+  $("#formMore").open = true;
   const line = `${STR.en["type_" + q.type]}; modules: ${q.mods.map((m) => STR.en["qm_" + m]).join(", ") || "core POS only"}`;
   form.notes.value = form.notes.value.replace(/^.*modules: .*$/m, "").trim();
   form.notes.value = (form.notes.value ? form.notes.value + "\n" : "") + line;
@@ -605,3 +562,36 @@ $("#shareBtn").onclick = async () => {
 };
 
 render();
+
+// Modules: phones show the first six, the rest on tap
+{
+  const grid = $("#modGrid"), more = $("#modsMore");
+  more.onclick = () => {
+    const all = grid.classList.toggle("all");
+    more.setAttribute("aria-expanded", all);
+    more.dataset.t = all ? "mods_less" : "mods_more"; more.textContent = t(more.dataset.t);
+    if (!all) grid.scrollIntoView({ block: "start" });
+  };
+}
+
+// Screenshot tabs: one row that scrolls sideways with < > buttons (no scrollbar); each arrow shows only when there is more that way
+{
+  const row = $("#galTabs"), L = $("#tabsL"), R = $("#tabsR");
+  const update = () => {
+    const max = row.scrollWidth - row.clientWidth, x = row.scrollLeft;  // RTL: x runs from 0 down to -max
+    const rtl = getComputedStyle(row).direction === "rtl";
+    const lo = rtl ? -max : 0, hi = rtl ? 0 : max;
+    L.classList.toggle("on", x > lo + 2);
+    R.classList.toggle("on", x < hi - 2);
+  };
+  L.onclick = () => row.scrollBy({ left: -row.clientWidth * 0.7, behavior: "smooth" });
+  R.onclick = () => row.scrollBy({ left: row.clientWidth * 0.7, behavior: "smooth" });
+  row.addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
+  // keep the chosen tab in view when the gallery's own arrows move it
+  new MutationObserver(() => { const b = row.querySelector('[aria-selected="true"]'); if (!b) return;
+    const rb = b.getBoundingClientRect(), rr = row.getBoundingClientRect();
+    row.scrollBy({ left: rb.left + rb.width / 2 - (rr.left + rr.width / 2), behavior: "smooth" }); })
+    .observe(row, { subtree: true, attributeFilter: ["aria-selected"] });
+}

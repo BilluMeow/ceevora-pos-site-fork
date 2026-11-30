@@ -6,14 +6,6 @@ window.CEEVORA = {
   // WhatsApp business number, digits only with country code, e.g. "966501234567". Shows a floating chat button.
   whatsapp: "",
 
-  // Self-hosted marketing videos (used instead of YouTube when set). Each base path has -1080.mp4, -720.mp4 and -poster.jpg.
-  // Arabic visitors get the Arabic film.
-  video: { en: "assets/video/ceevora-en", ar: "assets/video/ceevora-ar" },
-
-  // YouTube IDs of the marketing video. Arabic visitors get youtubeIdAr when it is set.
-  youtubeId: "",
-  youtubeIdAr: "",
-
   // Link to a try-it-yourself demo (e.g. a demo login). Shows a "Try the live demo" button.
   demoUrl: "",
 

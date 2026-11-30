@@ -5,7 +5,7 @@ Run after editing strings or index.html:  python build.py
 import html, json, re
 from pathlib import Path
 
-SITE = "https://notyousha.github.io/ceevora-pos-site/"
+SITE = "https://ceevora.com/"
 STR = json.loads(open("strings.js", encoding="utf-8").read().split("=", 1)[1].rstrip().rstrip(";"))
 AR_W = (960, 1600, 2400, 3840)
 
@@ -41,10 +41,9 @@ ar = ar.replace('<html lang="en" dir="ltr">', '<html lang="ar" dir="rtl" data-ro
 ar = re.sub(r"<title>[^<]*</title>", f"<title>{html.escape(A['siteTitle'], quote=False)}</title>", ar, count=1)
 for attr, name, val in [("name", "description", A["metaDesc"]), ("property", "og:title", A["siteTitle"]), ("property", "og:description", A["metaDesc"]),
                         ("name", "twitter:title", A["siteTitle"]), ("name", "twitter:description", A["metaDesc"]), ("property", "og:url", SITE + "ar/"),
-                        ("property", "og:locale", "ar_SA"), ("property", "og:locale:alternate", "en_US"), ("property", "og:image", SITE + "ad-kit/ceevora-wide-ar.jpg"),
-                        ("property", "og:image:height", "628")]:
+                        ("property", "og:locale", "ar_SA"), ("property", "og:locale:alternate", "en_US"), ("property", "og:image", SITE + "assets/og-ar.jpg?v=3"),
+                        ("name", "twitter:image", SITE + "assets/og-ar.jpg?v=3"), ("property", "og:image:alt", "شاشة الكاشير ولوحة التحكم في سيڤورا POS")]:
     ar = meta(ar, attr, name, val)
-ar = ar.replace('<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">', '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="628">')
 ar = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{SITE}ar/">', ar)
 
 
@@ -56,6 +55,10 @@ def ar_img(m):
     return tag.replace('data-l="en"', 'data-l="ar"')
 ar = re.sub(r'<img\b[^>]*\bsrc="assets/cevora-(\w+?)(?:-960)?\.webp"[^>]*>', ar_img, ar)
 
+
+# Arabic film on the Arabic page
+ar = ar.replace('embed/eZoAXbNy2o8?playsinline=1&amp;rel=0&amp;hl=en" title="Ceevora POS tour"', 'embed/uksfEbsd5pk?playsinline=1&amp;rel=0&amp;hl=ar" title="شاهد سيڤورا POS أثناء العمل"')
+assert 'uksfEbsd5pk?playsinline' in ar, "Arabic video embed not set"
 
 # one folder down: prefix every relative URL with ../ (in-page #anchors, absolute and data: URLs untouched)
 def up(u):

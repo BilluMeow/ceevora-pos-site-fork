@@ -160,11 +160,8 @@ h3 { font-size: 1.08rem; }
 .card p { margin: 0; color: var(--ink-2); font-size: .96rem; }
 
 .video-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; align-items: center; }
-.video-card { display: block; width: 100%; padding: 10px; border: 0; border-radius: var(--radius); cursor: pointer; }
-.video-card img { border-radius: 14px; filter: brightness(.75); }
-.play { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; z-index: 3; transition: transform .2s ease; }
-.video-card:hover .play { transform: scale(1.07); }
-.soon { display: inline-block; font-size: .92rem; color: var(--mint); }
+.video-card { display: block; width: 100%; padding: 10px; border: 0; border-radius: var(--radius); }
+.video-card iframe { display: block; width: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; background: #000; }
 @media (max-width: 860px) { .video-grid { grid-template-columns: 1fr; } }
 
 .flow { padding: 0; margin: 0 0 16px; list-style: none; counter-reset: f; display: grid; gap: 10px; }
@@ -224,8 +221,6 @@ details p { margin: 0 0 18px; color: var(--ink-2); }
 .viewer { border: 0; padding: 0; background: transparent; width: min(1280px, 94vw); max-height: 92vh; overflow: visible; }
 .viewer::backdrop { background: rgba(3, 18, 20, .82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .viewer img { border-radius: 14px; width: 100%; max-height: 88vh; object-fit: contain; background: #fff; }
-.viewer iframe, .viewer video { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; background: #000; }
-.viewer video:fullscreen { border-radius: 0; }
 .viewer .close { position: absolute; top: -54px; inset-inline-end: 0; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
@@ -272,12 +267,10 @@ details p { margin: 0 0 18px; color: var(--ink-2); }
   .hero h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
 }
 .foot { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
-@media (hover: none) { .video-card:hover .play { transform: none; } }
 
 /* iOS Safari ignores border-radius on backdrop-filter (worst while the button scales), so the blur leaked past
    the pill as square corners. Clip the glass buttons to their own shape. */
 .lg-btn { clip-path: inset(0 round 999px); --lg-shadow: none; }
-.play { clip-path: circle(50%); }
 .lg-btn.btn { border: 0; }
 
 /* ---------- motion ---------- */
@@ -290,7 +283,7 @@ details p { margin: 0 0 18px; color: var(--ink-2); }
   .hero-side > * { animation: rise .8s .22s cubic-bezier(.2,.7,.2,1) both; }
   .hero-side > .ctas { animation-delay: .32s; }
   .hero-shot { animation: rise 1s .38s cubic-bezier(.2,.7,.2,1) both; }
-  .hero-shot img { transform: perspective(1400px) rotateX(var(--tilt, 0deg)); transform-origin: 50% 100%; will-change: transform; }
+  .hero-shot img { transform: perspective(1400px) rotateX(var(--tilt, 10deg)); transform-origin: 50% 100%; will-change: transform; }
   .blobs i { animation: drift 18s ease-in-out infinite; }
   .blobs i:nth-child(2) { animation-duration: 23s; animation-direction: reverse; }
   .blobs i:nth-child(3) { animation-duration: 27s; }
@@ -483,7 +476,6 @@ fieldset { border: 0; padding: 0; margin: 0; }
 .zatca { --lg-r: 28px; }
 .form, .qcard { --lg-r: 26px; }
 .cookie { --lg-r: 20px; }
-.play { clip-path: circle(50%) !important; }
 @media (max-width: 520px) { .seg { --lg-r: 24px; } }
 /* small pills: an even, complete outline (the fading rim read as a broken edge at this size) */
 .lg-chip-pill, .lg-btn, .seg { --lg-rim-hi: rgba(255,255,255,.6); --lg-rim-lo: rgba(255,255,255,.34); }
@@ -624,17 +616,6 @@ html { scrollbar-color: color-mix(in srgb, var(--ink-2) 60%, transparent) var(--
   .plans th, .plans td { padding: 12px 10px; }
 }
 
-/* iPhone film player: Safari can't rotate the screen, so the film fills it sideways and straightens when the phone is turned */
-html.film-lock, html.film-lock body { overflow: hidden; }
-.viewer.film-full { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; background: #000; }
-.viewer.film-full::backdrop { background: #000; }
-.viewer.film-full video { position: fixed; top: 50%; left: 50%; width: 100vh; width: 100dvh; height: 100vw; aspect-ratio: auto; max-width: none; border-radius: 0; object-fit: contain; transform: translate(-50%, -50%) rotate(90deg); }
-.viewer.film-full .close { position: fixed; top: 14px; right: 14px; inset-inline-end: auto; z-index: 2; transform: rotate(90deg); }
-@media (orientation: landscape) {
-  .viewer.film-full video { width: 100vw; height: 100vh; height: 100dvh; transform: translate(-50%, -50%); }
-  .viewer.film-full .close { transform: none; }
-}
-
 /* Scrolled top bar: solid and outlined so it stands apart from white sections (light) and dark ones (dark); nothing shows through */
 .nav.scrolled { --lg-tint-bar: color-mix(in srgb, var(--card) 87%, var(--brand) 13%); --lg-shadow: 0 0 0 1px rgba(13,43,45,.2), 0 14px 30px -12px rgba(2,20,22,.45); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nav.scrolled { --lg-tint-bar: color-mix(in srgb, var(--card) 94%, var(--brand) 6%); --lg-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 14px 30px -12px rgba(0,0,0,.7); } }
@@ -662,3 +643,94 @@ html.matte[data-theme="dark"] .lg-bar::before, html.matte[data-theme="dark"] .se
 html.matte .btn-solid { box-shadow: none; }
 html.matte .btn-solid:hover { filter: none; background: color-mix(in srgb, var(--brand) 86%, #000); }
 html.matte .mcta { background: var(--brand); -webkit-backdrop-filter: none; backdrop-filter: none; }   /* solid brand green, no see-through shine */
+
+/* ---------- 29 Nov: dark mode has no white edges on glass; nothing flickers while scrolling ---------- */
+/* Dark: glass keeps its rounded shape and blur but loses the white rim, the white ring on the scrolled bar and most of the top sheen */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .lg::before { display: none; }
+  :root:not([data-theme="light"]) { --lg-sheen: rgba(255,255,255,.06); }
+  :root:not([data-theme="light"]) .nav.scrolled { --lg-shadow: 0 14px 30px -12px rgba(0,0,0,.7); }
+}
+:root[data-theme="dark"] .lg::before { display: none; }
+:root[data-theme="dark"] { --lg-sheen: rgba(255,255,255,.06); }
+:root[data-theme="dark"] .nav.scrolled { --lg-shadow: 0 14px 30px -12px rgba(0,0,0,.7); }
+
+/* Glass panels slide in without fading: blur under a fading element is redrawn differently, then snaps (the flicker) */
+.js .lg[data-r] { opacity: 1; }
+/* Fixed glass bars get their own layer so the blur is not re-rasterised in strips while the page scrolls (iPhone + Chrome) */
+.nav, .mcta.show { transform: translateZ(0); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+/* Big in-page glass panels sit on plain section backgrounds, so live blur showed almost nothing yet was redrawn on every
+   scroll (the flicker on ZATCA, quote and demo-form panels). They keep the glass tint, rim and sheen, without a backdrop. */
+.zatca, .qcard, .form, .video-card, .hero-shot { -webkit-backdrop-filter: none; backdrop-filter: none; clip-path: none; box-shadow: none; }
+
+/* ---------- 29 Nov design pass ---------- */
+/* Hero on phones: show the top-left of the dashboard larger (today's sales, chart) instead of the whole screen at unreadable size */
+@media (max-width: 600px) {
+  .hero-shot img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 0 0; }
+  [dir="rtl"] .hero-shot img { object-position: 100% 0; }
+  .trust li:nth-child(2), .trust li:nth-child(5) { display: none; }   /* three chips, not a pile of five */
+}
+/* Modules: phones list six, the rest behind one button */
+.mods-more { display: none; }
+@media (max-width: 720px) {
+  #modGrid:not(.all) > :nth-child(n+7) { display: none; }
+  .mods-more { display: block; margin-top: 18px; font: inherit; font-weight: 600; color: var(--accent-ink); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 11px 20px; cursor: pointer; }
+}
+/* Hardware: a plain list, not things that look tappable */
+.pills { gap: 10px 22px; }
+.pills li { padding: 0; background: none; border: 0; border-radius: 0; display: flex; align-items: center; gap: 8px; }
+.pills li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-ink); flex: none; }
+/* Steps: number beside the title, less empty card */
+.steps li { padding: 18px 20px; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 4px; }
+.steps li::before { grid-row: span 2; font-size: 1.35rem; line-height: 1.2; }
+/* Demo form: shop details folded away */
+.form .more { border-top: 1px solid rgba(255,255,255,.14); padding-top: 12px; display: grid; gap: 14px; }
+.form .more[open] { padding-bottom: 2px; }
+.form .more summary { cursor: pointer; font-weight: 600; color: #8fe3c6; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.form .more summary::-webkit-details-marker { display: none; }
+.form .more summary::after { color: #8fe3c6; }
+.form .more > * + * { margin-top: 14px; }
+/* Footer: the share button and the copyright each get their own line */
+.copy { flex-direction: column; align-items: flex-start; gap: 14px; }
+/* Module rows: title and text stay together when the neighbouring row is taller */
+.mod { align-content: start; }
+/* Screenshot tabs: the trailing edge fades so the row reads as scrollable; end padding lets the last tab scroll clear */
+.tabs { padding-inline-end: 40px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
+[dir="rtl"] .tabs { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent); }
+/* Demo form divider lines stay soft on the dark panel in light mode too */
+.form .more { border-bottom: 1px solid rgba(255,255,255,.14); padding-bottom: 12px; }
+/* Desktop: the contact text travels down beside the long form instead of leaving an empty column */
+@media (min-width: 861px) { #contact .two > div:first-child { position: sticky; top: 110px; align-self: start; } }
+/* clip (not hidden) still trims the glow but keeps position: sticky working inside these sections */
+.hero, .dark, .zatca-sec { overflow: clip; }
+/* Screenshot tabs: wrap onto more lines instead of a sideways-scrolling row (hard to scroll with a mouse or thumb) */
+.tabs { flex-wrap: wrap; overflow: visible; padding-inline-end: 0; -webkit-mask-image: none; mask-image: none; }
+[dir="rtl"] .tabs { -webkit-mask-image: none; mask-image: none; }
+@media (max-width: 520px) { .tabs { gap: 6px; } .tabs button { padding: 7px 12px; font-size: .85rem; } }
+/* Screenshot tabs (supersedes the wrap rule above): one sideways row, no scrollbar, round < > buttons over faded edges */
+.tabbar { position: relative; margin-bottom: 18px; }
+.tabbar .tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0; padding: 2px 0 2px; scrollbar-width: none; scroll-behavior: smooth; overscroll-behavior-x: contain; }
+.tabbar .tabs::-webkit-scrollbar { display: none; }
+.tabs-arrow { position: absolute; top: 50%; z-index: 2; width: 38px; height: 38px; transform: translateY(-50%); opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  box-shadow: 0 6px 16px -8px rgba(2,20,22,.45); }
+.tabs-arrow.on { opacity: 1; pointer-events: auto; }
+.tabs-l { left: 0; } .tabs-r { right: 0; }
+/* soft fade under each arrow so cut-off tabs slide behind it */
+.tabbar::before, .tabbar::after { content: ""; position: absolute; top: 0; bottom: 0; width: 64px; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .2s ease; }
+.tabbar::before { left: 0; background: linear-gradient(to right, var(--paper-2), transparent); }
+.tabbar::after { right: 0; background: linear-gradient(to left, var(--paper-2), transparent); }
+.tabbar:has(.tabs-l.on)::before, .tabbar:has(.tabs-r.on)::after { opacity: 1; }
+@media (hover: hover) { .tabs-arrow:hover { border-color: var(--accent-ink); color: var(--accent-ink); } }
+/* Tabs v2: both arrows always visible beside the row (dimmed at the ends), so it reads as a carousel at a glance */
+.tabbar { display: flex; align-items: center; gap: 10px; }
+.tabbar .tabs { flex: 1; min-width: 0; }
+.tabs-arrow { position: static; transform: none; flex: none; width: 42px; height: 42px; opacity: .35; pointer-events: none;
+  background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 4px 12px -6px rgba(2,20,22,.35); }
+.tabs-arrow.on { opacity: 1; pointer-events: auto; background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.tabbar::before { left: 52px; } .tabbar::after { right: 52px; }
+.tabbar::before, .tabbar::after { width: 40px; }
+@media (max-width: 520px) { .tabs-arrow { width: 36px; height: 36px; } .tabbar { gap: 6px; } .tabbar::before { left: 42px; } .tabbar::after { right: 42px; } }
+#langFlag { object-fit: cover; }   /* SVG flags are 4:3; crop to the 3:2 slot */
+/* Flags: files are 3:2 like the slot, so nothing letterboxes; the hairline sits on the flag edge, not around it */
+.lang img, .lang.lang-big img, .lang:not(.lang-big) img, #langFlag { width: 24px; height: 16px; object-fit: fill; border-radius: 3px; box-shadow: none; outline: 1px solid rgba(0,0,0,.12); outline-offset: -1px; }
+.lang.lang-big img { width: 27px; height: 18px; }

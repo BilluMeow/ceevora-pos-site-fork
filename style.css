@@ -692,3 +692,14 @@ html.matte .mcta { background: var(--brand); -webkit-backdrop-filter: none; back
 .form .more > * + * { margin-top: 14px; }
 /* Footer: the share button and the copyright each get their own line */
 .copy { flex-direction: column; align-items: flex-start; gap: 14px; }
+/* Module rows: title and text stay together when the neighbouring row is taller */
+.mod { align-content: start; }
+/* Screenshot tabs: the trailing edge fades so the row reads as scrollable; end padding lets the last tab scroll clear */
+.tabs { padding-inline-end: 40px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
+[dir="rtl"] .tabs { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent); }
+/* Demo form divider lines stay soft on the dark panel in light mode too */
+.form .more { border-bottom: 1px solid rgba(255,255,255,.14); padding-bottom: 12px; }
+/* Desktop: the contact text travels down beside the long form instead of leaving an empty column */
+@media (min-width: 861px) { #contact .two > div:first-child { position: sticky; top: 110px; align-self: start; } }
+/* clip (not hidden) still trims the glow but keeps position: sticky working inside these sections */
+.hero, .dark, .zatca-sec { overflow: clip; }

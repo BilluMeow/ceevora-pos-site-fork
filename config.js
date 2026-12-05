@@ -9,7 +9,7 @@ window.CEEVORA = {
   // Link to a try-it-yourself demo (e.g. a demo login). Shows a "Try the live demo" button.
   demoUrl: "",
 
-  // Google Analytics 4 ID, e.g. "G-XXXXXXXXXX". Only loads after the visitor accepts the cookie notice.
+  // Google Analytics 4 ID, e.g. "G-XXXXXXXXXX". Loads on every visit (there is no cookie pop-up).
   gaId: "",
 
   // Pricing for the quote builder, in SAR. Leave as null to show "custom quote" instead of numbers.

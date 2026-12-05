@@ -439,10 +439,8 @@ function setLinks() {
   if (CFG.demoUrl) demo.href = CFG.demoUrl;
 }
 
-// ---------- analytics, only after consent ----------
+// ---------- analytics (no cookie pop-up: removed on request 4 Dec 2026) ----------
 if (CFG.gaId) {
-  let choice = null;
-  try { choice = localStorage.getItem("cookies"); } catch {}
   const loadGA = () => {
     const sc = document.createElement("script");
     sc.async = true; sc.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(CFG.gaId)}`;
@@ -453,10 +451,7 @@ if (CFG.gaId) {
     // count demo requests as conversions
     $("#sentBox") && new MutationObserver(() => { if (!$("#sentBox").hidden) gtag("event", "generate_lead"); }).observe($("#sentBox"), { attributes: true });
   };
-  const decide = (yes) => { try { localStorage.setItem("cookies", yes ? "yes" : "no"); } catch {} $("#cookie").hidden = true; if (yes) loadGA(); };
-  if (choice === "yes") loadGA(); else if (choice !== "no") $("#cookie").hidden = false;
-  $("#ckYes").onclick = () => decide(true);
-  $("#ckNo").onclick = () => decide(false);
+  loadGA();
 }
 
 // ---------- Settings: appearance, motion, language (saved on this device) ----------

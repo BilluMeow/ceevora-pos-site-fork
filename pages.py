@@ -203,10 +203,10 @@ PAGES = [
 
 UI = {
  "en": dict(home="Home", demo="Book a demo", other="العربية", flag="sa", olang="ar", types="Who it's for", features="Features", guides="Guides",
-            cta_t="See it on your kind of shop", cta_b="Tell us how many shops and registers you run. We will walk through a sale, shift close, stock transfer and daily journal voucher.",
+            what="What you get", cta_t="See it on your kind of shop", cta_b="Tell us how many shops and registers you run. We will walk through a sale, shift close, stock transfer and daily journal voucher.",
             faq="Common questions", more="More from Ceevora POS", tag="Point of sale and store operations for Saudi Arabia", rights="All rights reserved.", contact="Contact", shot="Ceevora POS screen", tour="Watch the tour"),
  "ar": dict(home="الرئيسية", demo="احجز عرضًا", other="English", flag="ca", olang="en", types="لمن هذا النظام", features="المزايا", guides="أدلة",
-            cta_t="شاهده على نوع متجرك", cta_b="أخبرنا بعدد الفروع والأجهزة لديك، وسنعرض لك عملية بيع وإغلاق وردية وتحويل مخزون وقيدًا يوميًا.",
+            what="ما الذي تحصل عليه", cta_t="شاهده على نوع متجرك", cta_b="أخبرنا بعدد الفروع والأجهزة لديك، وسنعرض لك عملية بيع وإغلاق وردية وتحويل مخزون وقيدًا يوميًا.",
             faq="أسئلة شائعة", more="المزيد من سيڤورا POS", tag="نقاط البيع وعمليات المتاجر في السعودية", rights="جميع الحقوق محفوظة.", contact="تواصل معنا", shot="شاشة من سيڤورا POS", tour="شاهد الجولة"),
 }
 
@@ -230,7 +230,7 @@ def links(lang, R, here=None):
         if slug != here:
             groups.setdefault(g, []).append(f'<a href="{R}{"ar/" if lang == "ar" else ""}{slug}/">{E(T[lang]["nav"])}</a>')
     U = UI[lang]
-    return "".join(f'<div><h4>{U[n]}</h4>{"".join(groups[g])}</div>' for g, n in (("type", "types"), ("feature", "features"), ("guide", "guides")) if g in groups)
+    return "".join(f'<div><h3>{U[n]}</h3>{"".join(groups[g])}</div>' for g, n in (("type", "types"), ("feature", "features"), ("guide", "guides")) if g in groups)
 
 
 def page(lang, key, slug, k, T):
@@ -275,8 +275,8 @@ def page(lang, key, slug, k, T):
 <script>(function(){{try{{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}}catch(e){{}}}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{R}style.css?v=20261204a">
-<style>.hero h1{{margin-bottom:18px}}.hero-shot img{{--tilt:0deg}}.hero .wrap+.wrap{{margin-top:36px}}.crumbs{{font-size:.9rem;color:var(--ink-2);margin:0 0 14px}}.crumbs a{{color:inherit}}.lp-links{{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px}}.lp-links a{{display:block;padding:4px 0}}.lp-links h4{{margin:0 0 6px}}</style>
+<link rel="stylesheet" href="{R}style.css?v=20261204b">
+<style>.hero h1{{margin-bottom:18px}}.hero-shot img{{--tilt:0deg}}.hero .wrap+.wrap{{margin-top:36px}}.crumbs{{font-size:.9rem;color:var(--ink-2);margin:0 0 14px}}.crumbs a{{color:inherit}}.lp-links{{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px}}.lp-links a{{display:block;padding:4px 0}}.lp-links h3{{margin:0 0 6px;font-size:.95rem}}.foot-grid h3{{margin:0 0 10px;font-size:.95rem}}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -299,7 +299,7 @@ def page(lang, key, slug, k, T):
   </div>
   <div class="wrap"><figure class="hero-shot lg lg-pane">{shot(lang, k, R, U["shot"] + ": " + P["nav"])}</figure></div>
 </section>
-<section class="sec light"><div class="wrap"><div class="grid">{pts}</div></div></section>
+<section class="sec light"><div class="wrap"><h2>{U["what"]}</h2><div class="grid">{pts}</div></div></section>
 <section class="sec" id="faq"><div class="wrap"><h2>{U["faq"]}</h2>{faq}</div></section>
 <section class="sec dark"><div class="blobs" aria-hidden="true"><i></i></div><div class="wrap"><h2>{U["cta_t"]}</h2><p class="intro">{U["cta_b"]}</p><div class="ctas"><a class="btn btn-solid" href="{home}#contact">{U["demo"]}</a></div></div></section>
 <section class="sec"><div class="wrap"><h2>{U["more"]}</h2><div class="lp-links">{links(lang, R, slug)}</div></div></section>
@@ -307,7 +307,7 @@ def page(lang, key, slug, k, T):
 <footer class="foot">
   <div class="wrap foot-grid">
     <div><img class="logo-l" src="{R}assets/logo.svg" alt="Ceevora" width="120" height="28" loading="lazy"><img class="logo-d" src="{R}assets/logo-dark.svg" alt="" width="120" height="28" loading="lazy"><p>{U["tag"]}</p></div>
-    <div><h4>{U["contact"]}</h4><a href="{home}#contact">{U["demo"]}</a><a href="mailto:info@ceevora.com">info@ceevora.com</a></div>
+    <div><h3>{U["contact"]}</h3><a href="{home}#contact">{U["demo"]}</a><a href="mailto:info@ceevora.com">info@ceevora.com</a></div>
   </div>
   <p class="wrap copy"><span class="rights"><bdi>© 2026 Ceevora POS.</bdi> {U["rights"]}</span></p>
 </footer>

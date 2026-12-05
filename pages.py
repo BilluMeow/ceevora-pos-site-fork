@@ -303,8 +303,8 @@ def page(lang, key, slug, k, T):
 <script>(function(){{try{{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}}catch(e){{}}}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{R}style.css?v=20261204f">
-<style>.hero h1{{margin-bottom:18px}}.hero-shot img{{--tilt:0deg}}.hero .wrap+.wrap{{margin-top:36px}}.crumbs{{font-size:.9rem;color:var(--ink-2);margin:0 0 14px}}.crumbs a{{color:inherit}}.lp-links{{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px}}.lp-links a{{display:block;padding:4px 0}}.lp-links h3{{margin:0 0 6px;font-size:.95rem}}.foot-grid h3{{margin:0 0 10px;font-size:.95rem}}</style>
+<link rel="stylesheet" href="{R}style.css?v=20261204g">
+<style>.nav-end{{margin-inline-start:auto}}.hero h1{{margin-bottom:18px}}.hero-shot img{{--tilt:0deg}}.hero .wrap+.wrap{{margin-top:36px}}.hero h1{{margin-top:8px}}.lp-links{{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px}}.lp-links a{{display:block;padding:4px 0}}.lp-links h3{{margin:0 0 6px;font-size:.95rem}}.foot-grid h3{{margin:0 0 10px;font-size:.95rem}}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -312,6 +312,7 @@ def page(lang, key, slug, k, T):
 <header class="nav lg lg-bar" id="top">
   <a href="{home}" class="brand" aria-label="Ceevora POS {U["home"]}"><img class="logo-l" src="{R}assets/logo.svg" alt="Ceevora" width="130" height="30"><img class="logo-d" src="{R}assets/logo-dark.svg" alt="" width="130" height="30"></a>
   <div class="nav-end">
+    <a class="navhome" href="{home}" aria-label="{U["home"]}" title="{U["home"]}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></a>
     {navbtn(lang)}
     <a class="lang lg-chip" href="{other}" lang="{U["olang"]}" hreflang="{U["olang"]}" onclick="try{{localStorage.setItem('lang','{U["olang"]}')}}catch(e){{}}"><img src="{R}assets/flags/{U["flag"]}.svg" alt="" width="27" height="18"><span>{U["other"]}</span></a>
     <a class="btn btn-solid nav-cta" href="{home}#contact">{U["demo"]}</a>
@@ -322,7 +323,6 @@ def page(lang, key, slug, k, T):
 <section class="hero">
   <div class="blobs" aria-hidden="true"><i></i></div>
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="{home}">{U["home"]}</a> / <span aria-current="page">{E(P["nav"])}</span></nav>
     <h1>{E(P["h1"])}</h1>
     <p class="lead">{E(P["lead"])}</p>
     <div class="ctas"><a class="btn btn-solid" href="{home}#contact" data-note="{E(P["nav"])}">{U["demo"]}</a><a class="btn lg lg-btn" href="{home}#video">{U["tour"]}</a></div>

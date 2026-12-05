@@ -768,3 +768,7 @@ html.matte .mcta { background: var(--brand); -webkit-backdrop-filter: none; back
 .mnav { max-height: calc(100dvh - 110px); overflow-y: auto; }
 @media (max-width: 860px) { .nav-end .navdd-btn { padding: 8px 10px; } }
 @media (max-width: 420px) { .nav-end .lang span { display: none; } }
+/* Home icon button in the landing-page top bar */
+.navhome { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; color: var(--ink); transition: background-color .2s ease, transform .2s ease; }
+.navhome:hover { background: rgba(13, 107, 87, .1); }
+.navhome:active { transform: scale(.92); }

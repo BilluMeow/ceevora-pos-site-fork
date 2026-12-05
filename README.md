@@ -59,3 +59,15 @@ To replace a film, export it from `~/ceevora-video` (see its README) and re-enco
 
 ## Landing pages (pages.py)
 Nine search landing pages (business types, features, ZATCA guide) in English and Arabic. Edit the PAGES list in pages.py, then run `python build.py && python pages.py`. It also refreshes the home footers, sitemap.xml and llms.txt.
+
+## Visitor stats (/stats/)
+Same idea as ICNL's admin stats, built for a static site: `assets/hit.js` (on every page) sends one small POST per page view to `/api/hit`
+(Netlify Function, stored in Netlify Blobs). No cookies, no IP addresses or user agents stored; a visitor id lives one day.
+A nightly function (`stats-rollup`, 00:10 Riyadh) folds each day into `d/<day>.json`. `/stats/` (password = Netlify env `STATS_PASSWORD`)
+shows today, yesterday, 7/30 days, this week/month/year, last month, last 12 months or any range, against the period before:
+page views, visitors, visits, demo requests and clicks, WhatsApp clicks, visitor-to-demo rate, busiest day/hour/weekday, hourly and
+weekday charts, a weekday-by-hour heat map, top and entry pages, sources, utm ad campaigns, countries, cities, devices and language,
+plus CSV and a PDF report. `/stats/?demo=1` shows it with sample data.
+- Only counts on ceevora.com and *.netlify.app. Bots, link previews, Do Not Track / GPC browsers and prefetches are skipped.
+- Needs a CLI deploy (`bash deploy.sh`): drag-and-drop zips cannot carry functions.
+- Tests: `npm test`.

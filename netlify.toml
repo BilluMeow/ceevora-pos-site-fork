@@ -1,0 +1,15 @@
+# Static site + visitor stats (Netlify Functions + Netlify Blobs). Deploy with the CLI, not drag-and-drop:
+# drag-and-drop zips cannot carry functions. See README "Visitor stats".
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/stats/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+    Referrer-Policy = "no-referrer"

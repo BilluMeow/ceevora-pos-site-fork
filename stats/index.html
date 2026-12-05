@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ceevora visitor stats</title>
+<link rel="icon" href="../assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stats.css?v=2">
+</head>
+<body>
+<header class="top">
+  <img src="../assets/logo-dark.svg" alt="Ceevora" width="120" height="28">
+  <span class="tt">Visitor stats</span>
+  <span class="live" id="live" hidden><i></i>Live</span>
+  <div class="grow"></div>
+  <button class="ghost" id="csvBtn" type="button" hidden>CSV</button>
+  <button class="solid" id="pdfBtn" type="button" hidden>Download PDF</button>
+  <button class="ghost" id="outBtn" type="button" hidden>Sign out</button>
+</header>
+
+<form class="login" id="login">
+  <h1>Ceevora visitor stats</h1>
+  <p>Enter the stats password.</p>
+  <input type="password" id="pw" autocomplete="current-password" required aria-label="Password">
+  <button class="solid" type="submit">Open</button>
+  <p class="err" id="loginErr" role="alert"></p>
+  <p class="fine">Or <a href="?demo=1">see it with sample data</a>.</p>
+</form>
+
+<main id="app" hidden>
+  <nav class="ranges" id="ranges" aria-label="Date range"></nav>
+  <div class="custom" id="custom" hidden>
+    <label>From <input type="date" id="from"></label>
+    <label>To <input type="date" id="to"></label>
+    <button class="solid" id="go" type="button">Show</button>
+  </div>
+  <p class="demo" id="demoNote" hidden>Sample data, not real visits.</p>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+  <section class="cards" id="cards"></section>
+  <section class="calls" id="calls"></section>
+  <section class="panel"><h2 id="trendTitle">Visits over time</h2><div id="trend"></div></section>
+  <div class="two">
+    <section class="panel"><h2>By hour of day <small>Riyadh time</small></h2><div id="hours"></div></section>
+    <section class="panel"><h2>By day of week <small>average page views per day</small></h2><div id="week"></div></section>
+  </div>
+  <section class="panel"><h2>When people visit <small>page views, day of week by hour</small></h2><div id="heat"></div></section>
+  <div class="two">
+    <section class="panel"><h2>Top pages</h2><div id="pages"></div></section>
+    <section class="panel"><h2>Where visits start</h2><div id="entries"></div></section>
+    <section class="panel"><h2>Sources</h2><div id="sources"></div></section>
+    <section class="panel"><h2>Ad campaigns <small>utm tags</small></h2><div id="camps"></div></section>
+    <section class="panel"><h2>Countries</h2><div id="countries"></div></section>
+    <section class="panel"><h2>Cities</h2><div id="cities"></div></section>
+    <section class="panel"><h2>Actions</h2><div id="events"></div></section>
+    <section class="panel"><h2>Devices and language</h2><div id="devlang"></div></section>
+  </div>
+  <p class="foot">Visitors are counted once per day: someone who visits on Monday and Tuesday counts twice. No cookies, no IP addresses stored. Bots, link previews and browsers that ask not to be tracked are not counted. Times are Riyadh (UTC+3).</p>
+</main>
+<script src="vendor/pdf-lib.min.js" defer></script>
+<script src="stats.js?v=4" defer></script>
+</body>
+</html>

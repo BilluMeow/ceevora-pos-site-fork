@@ -1,0 +1,7 @@
+{
+  "name": "ceevora-pos-site",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test netlify/lib/stats.test.mjs" },
+  "dependencies": { "@netlify/blobs": "^11.1.12" }
+}

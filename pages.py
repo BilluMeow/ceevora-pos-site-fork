@@ -306,6 +306,7 @@ def page(lang, key, slug, k, T):
 <link rel="stylesheet" href="{R}style.css?v=20261204g">
 <style>.nav-end{{margin-inline-start:auto}}.hero h1{{margin-bottom:18px}}.hero-shot img{{--tilt:0deg}}.hero .wrap+.wrap{{margin-top:36px}}.hero h1{{margin-top:8px}}.lp-links{{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px}}.lp-links a{{display:block;padding:4px 0}}.lp-links h3{{margin:0 0 6px;font-size:.95rem}}.foot-grid h3{{margin:0 0 10px;font-size:.95rem}}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<script defer src="{R}assets/hit.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#main">{"تخطَّ إلى المحتوى" if lang == "ar" else "Skip to content"}</a>

@@ -270,6 +270,7 @@ form.onsubmit = async (e) => {
     if (r.status !== 204) throw new Error(`Demo request failed (${r.status})`);
     form.hidden = true;
     $("#sentBox").hidden = false;
+    window.ceevoraTrack && window.ceevoraTrack("demo_sent");
     showCalendar(form.when.value);
   } catch {
     $("#formErr").textContent = t("send_failed");

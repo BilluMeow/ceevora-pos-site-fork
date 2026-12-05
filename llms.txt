@@ -26,7 +26,19 @@ Pricing: quoted per business after a demo (no public price list).
 - Saudi e-invoicing (ZATCA): businesses should share their requirements with Ceevora to confirm the supported configuration; the site makes no certification claim.
 - Hardware such as payment terminals, receipt printers, cash drawers, scanners and scales is confirmed per model with Ceevora.
 
-## Media
+<!--lp-->
+## Pages
+
+- Cafés: https://ceevora.com/cafe-pos/ (Arabic: https://ceevora.com/ar/cafe-pos/)
+- Restaurants: https://ceevora.com/restaurant-pos/ (Arabic: https://ceevora.com/ar/restaurant-pos/)
+- Bakeries and donut shops: https://ceevora.com/bakery-pos/ (Arabic: https://ceevora.com/ar/bakery-pos/)
+- Specialty retail: https://ceevora.com/retail-pos/ (Arabic: https://ceevora.com/ar/retail-pos/)
+- Offline POS: https://ceevora.com/offline-pos/ (Arabic: https://ceevora.com/ar/offline-pos/)
+- Inventory management: https://ceevora.com/inventory-management/ (Arabic: https://ceevora.com/ar/inventory-management/)
+- Multi-branch POS: https://ceevora.com/multi-branch-pos/ (Arabic: https://ceevora.com/ar/multi-branch-pos/)
+- AI Report Builder: https://ceevora.com/ai-report-builder/ (Arabic: https://ceevora.com/ar/ai-report-builder/)
+- ZATCA e-invoicing guide: https://ceevora.com/zatca-e-invoicing/ (Arabic: https://ceevora.com/ar/zatca-e-invoicing/)
+<!--/lp-->## Media
 
 - Product tour video (English, 88 s): https://youtu.be/eZoAXbNy2o8
 - Product tour video (Arabic, 104 s): https://youtu.be/uksfEbsd5pk

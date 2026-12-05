@@ -56,3 +56,6 @@ To replace a film, export it from `~/ceevora-video` (see its README) and re-enco
 
 ## Running locally
 `python -m http.server` in this folder, then open http://localhost:8000.
+
+## Landing pages (pages.py)
+Nine search landing pages (business types, features, ZATCA guide) in English and Arabic. Edit the PAGES list in pages.py, then run `python build.py && python pages.py`. It also refreshes the home footers, sitemap.xml and llms.txt.

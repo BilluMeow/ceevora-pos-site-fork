@@ -202,10 +202,10 @@ PAGES = [
 ]
 
 UI = {
- "en": dict(home="Home", demo="Book a demo", other="العربية", flag="sa", olang="ar", types="Who it's for", features="Features", guides="Guides",
+ "en": dict(sol="Solutions", home="Home", demo="Book a demo", other="العربية", flag="sa", olang="ar", types="Who it's for", features="Features", guides="Guides",
             what="What you get", cta_t="See it on your kind of shop", cta_b="Tell us how many shops and registers you run. We will walk through a sale, shift close, stock transfer and daily journal voucher.",
             faq="Common questions", more="More from Ceevora POS", tag="Point of sale and store operations for Saudi Arabia", rights="All rights reserved.", contact="Contact", shot="Ceevora POS screen", tour="Watch the tour"),
- "ar": dict(home="الرئيسية", demo="احجز عرضًا", other="English", flag="ca", olang="en", types="لمن هذا النظام", features="المزايا", guides="أدلة",
+ "ar": dict(sol="الحلول", home="الرئيسية", demo="احجز عرضًا", other="English", flag="ca", olang="en", types="لمن هذا النظام", features="المزايا", guides="أدلة",
             what="ما الذي تحصل عليه", cta_t="شاهده على نوع متجرك", cta_b="أخبرنا بعدد الفروع والأجهزة لديك، وسنعرض لك عملية بيع وإغلاق وردية وتحويل مخزون وقيدًا يوميًا.",
             faq="أسئلة شائعة", more="المزيد من سيڤورا POS", tag="نقاط البيع وعمليات المتاجر في السعودية", rights="جميع الحقوق محفوظة.", contact="تواصل معنا", shot="شاشة من سيڤورا POS", tour="شاهد الجولة"),
 }
@@ -231,6 +231,34 @@ def links(lang, R, here=None):
             groups.setdefault(g, []).append(f'<a href="{R}{"ar/" if lang == "ar" else ""}{slug}/">{E(T[lang]["nav"])}</a>')
     U = UI[lang]
     return "".join(f'<div><h3>{U[n]}</h3>{"".join(groups[g])}</div>' for g, n in (("type", "types"), ("feature", "features"), ("guide", "guides")) if g in groups)
+
+
+def navdd(lang, R):
+    """Phone menu: a <details> group inside the menu."""
+    return f'<details class="navdd"><summary>{UI[lang]["sol"]}</summary><div class="navdd-panel">{links(lang, R)}</div></details>'
+
+
+def navbtn(lang):
+    return f'<button class="navdd-btn" type="button" aria-expanded="false" aria-controls="solPanel">{UI[lang]["sol"]}</button>'
+
+
+def navpanel(lang, R):
+    """Top-bar menu panel, placed after </header> because the glass bar clips anything inside it."""
+    return (f'<div class="navdd-panel" id="solPanel" hidden>{links(lang, R)}</div>'
+            '<script>(function(){var b=document.querySelector(".navdd-btn"),p=document.getElementById("solPanel");if(!b||!p)return;'
+            'function s(o){p.hidden=!o;b.setAttribute("aria-expanded",o)}'
+            'b.addEventListener("click",function(e){e.stopPropagation();s(p.hidden)});'
+            'document.addEventListener("click",function(e){if(!p.hidden&&!p.contains(e.target))s(false)});'
+            'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!p.hidden){s(false);b.focus()}})})()</script>')
+
+
+def splice_after(text, start, end, block, pattern):
+    """Replace start..end markers, or insert the block right after the first regex match on the first run."""
+    if start in text:
+        return re.sub(re.escape(start) + ".*?" + re.escape(end), lambda m: start + block + end, text, flags=re.S)
+    text, n = re.subn(pattern, lambda m: m.group(0) + start + block + end, text, count=1, flags=re.S)
+    assert n == 1, f"anchor missing: {pattern}"
+    return text
 
 
 def page(lang, key, slug, k, T):
@@ -275,7 +303,7 @@ def page(lang, key, slug, k, T):
 <script>(function(){{try{{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}}catch(e){{}}}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{R}style.css?v=20261204b">
+<link rel="stylesheet" href="{R}style.css?v=20261204d">
 <style>.hero h1{{margin-bottom:18px}}.hero-shot img{{--tilt:0deg}}.hero .wrap+.wrap{{margin-top:36px}}.crumbs{{font-size:.9rem;color:var(--ink-2);margin:0 0 14px}}.crumbs a{{color:inherit}}.lp-links{{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px}}.lp-links a{{display:block;padding:4px 0}}.lp-links h3{{margin:0 0 6px;font-size:.95rem}}.foot-grid h3{{margin:0 0 10px;font-size:.95rem}}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
@@ -284,10 +312,12 @@ def page(lang, key, slug, k, T):
 <header class="nav lg lg-bar" id="top">
   <a href="{home}" class="brand" aria-label="Ceevora POS {U["home"]}"><img class="logo-l" src="{R}assets/logo.svg" alt="Ceevora" width="130" height="30"><img class="logo-d" src="{R}assets/logo-dark.svg" alt="" width="130" height="30"></a>
   <div class="nav-end">
+    {navbtn(lang)}
     <a class="lang lg-chip" href="{other}" lang="{U["olang"]}" hreflang="{U["olang"]}" onclick="try{{localStorage.setItem('lang','{U["olang"]}')}}catch(e){{}}"><img src="{R}assets/flags/{U["flag"]}.svg" alt="" width="27" height="18"><span>{U["other"]}</span></a>
     <a class="btn btn-solid nav-cta" href="{home}#contact">{U["demo"]}</a>
   </div>
 </header>
+{navpanel(lang, R)}
 <main id="main">
 <section class="hero">
   <div class="blobs" aria-hidden="true"><i></i></div>
@@ -335,7 +365,12 @@ if __name__ == "__main__":
     for f, lang in (("index.html", "en"), ("ar/index.html", "ar")):
         p = Path(f)
         R = "../" if lang == "ar" else ""
-        p.write_text(splice(p.read_text(encoding="utf-8"), "<!--lp-->", "<!--/lp-->", links(lang, R), '<div><h4 data-t="help">'), encoding="utf-8", newline="\n")
+        t = splice(p.read_text(encoding="utf-8"), "<!--lp-->", "<!--/lp-->", links(lang, R), '<div><h4 data-t="help">')
+        # the same pages in the top bar (desktop) and the phone menu
+        t = splice_after(t, "<!--nd-->", "<!--/nd-->", navbtn(lang), r'<nav class="nav-links"[^>]*>(?:\s*<a [^>]*>[^<]*</a>){2}')
+        t = splice_after(t, "<!--nm-->", "<!--/nm-->", navdd(lang, R), r'<nav class="mnav[^>]*>(?:\s*<a [^>]*>[^<]*</a>){2}')
+        t = splice_after(t, "<!--np-->", "<!--/np-->", navpanel(lang, R), r'</header>')
+        p.write_text(t, encoding="utf-8", newline="\n")
     # sitemap: one <url> per page pair with hreflang
     sm = Path("sitemap.xml")
     urls = "".join(

@@ -734,3 +734,20 @@ html.matte .mcta { background: var(--brand); -webkit-backdrop-filter: none; back
 /* Flags: files are 3:2 like the slot, so nothing letterboxes; the hairline sits on the flag edge, not around it */
 .lang img, .lang.lang-big img, .lang:not(.lang-big) img, #langFlag { width: 24px; height: 16px; object-fit: fill; border-radius: 3px; box-shadow: none; outline: 1px solid rgba(0,0,0,.12); outline-offset: -1px; }
 .lang.lang-big img { width: 27px; height: 18px; }
+/* "Solutions" menu (built by pages.py). The panel sits outside the header: the glass bar clips its own children. */
+.navdd-btn, .navdd summary { font: inherit; background: none; border: 0; list-style: none; cursor: pointer; font-weight: 500; font-size: .95rem; padding: 8px 12px; border-radius: 999px; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
+.navdd summary::-webkit-details-marker { display: none; }
+.navdd-btn::after, .navdd summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.navdd-btn[aria-expanded="true"]::after, .navdd[open] summary::after { transform: translateY(1px) rotate(-135deg); }
+.navdd-btn:hover, .navdd-btn[aria-expanded="true"] { background: rgba(13, 107, 87, .1); }
+.navdd-panel { position: fixed; z-index: 60; top: calc(max(12px, env(safe-area-inset-top)) + 76px); left: 50%; transform: translateX(-50%); width: min(680px, calc(100vw - 32px)); max-height: calc(100dvh - 110px); overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px; padding: 22px 24px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 24px 50px -18px rgba(0,0,0,.4); }
+.navdd-panel[hidden] { display: none; }
+.navdd-panel h3 { margin: 0 0 6px; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--brand); }
+[dir="rtl"] .navdd-panel h3 { text-transform: none; letter-spacing: 0; font-size: .9rem; }
+.navdd-panel a { display: block; padding: 7px 0; text-decoration: none; color: var(--ink); font-weight: 500; font-size: .98rem; }
+.navdd-panel a:hover { color: var(--brand); }
+.mnav .navdd summary { display: flex; width: 100%; justify-content: space-between; font-weight: 600; font-size: 1.08rem; padding: 14px 16px; border-radius: 16px; }
+.mnav .navdd-panel { position: static; transform: none; width: auto; max-height: none; box-shadow: none; border: 0; background: none; padding: 4px 16px 10px; grid-template-columns: 1fr; gap: 12px; }
+.mnav { max-height: calc(100dvh - 110px); overflow-y: auto; }
+@media (max-width: 860px) { .nav-end .navdd-btn { padding: 8px 10px; } }
+@media (max-width: 420px) { .nav-end .lang span { display: none; } }

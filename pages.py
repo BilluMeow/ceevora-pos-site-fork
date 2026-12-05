@@ -246,7 +246,7 @@ def navpanel(lang, R):
     """Top-bar menu panel, placed after </header> because the glass bar clips anything inside it."""
     return (f'<div class="navdd-panel" id="solPanel">{links(lang, R)}</div>'
             '<script>(function(){var b=document.querySelector(".navdd-btn"),p=document.getElementById("solPanel");if(!b||!p)return;'
-            'function s(o){p.classList.toggle("open",o);b.setAttribute("aria-expanded",o)}function on(){return p.classList.contains("open")}'
+            'p.querySelectorAll("h3,a").forEach(function(x,i){x.style.setProperty("--i",i)});function s(o){if(o){var r=b.getBoundingClientRect();p.style.setProperty("--ox",(r.left+r.width/2-(p.offsetLeft-p.offsetWidth/2))+"px")}p.classList.toggle("open",o);b.setAttribute("aria-expanded",o)}function on(){return p.classList.contains("open")}'
             'b.addEventListener("click",function(e){e.stopPropagation();s(!on())});'
             'document.addEventListener("click",function(e){if(on()&&!p.contains(e.target))s(false)});'
             'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&on()){s(false);b.focus()}})})()</script>')
@@ -303,7 +303,7 @@ def page(lang, key, slug, k, T):
 <script>(function(){{try{{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}}catch(e){{}}}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{R}style.css?v=20261204e">
+<link rel="stylesheet" href="{R}style.css?v=20261204f">
 <style>.hero h1{{margin-bottom:18px}}.hero-shot img{{--tilt:0deg}}.hero .wrap+.wrap{{margin-top:36px}}.crumbs{{font-size:.9rem;color:var(--ink-2);margin:0 0 14px}}.crumbs a{{color:inherit}}.lp-links{{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px}}.lp-links a{{display:block;padding:4px 0}}.lp-links h3{{margin:0 0 6px;font-size:.95rem}}.foot-grid h3{{margin:0 0 10px;font-size:.95rem}}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>

@@ -741,23 +741,23 @@ html.matte .mcta { background: var(--brand); -webkit-backdrop-filter: none; back
 .navdd-btn[aria-expanded="true"]::after, .navdd[open] summary::after { transform: translateY(1px) rotate(-135deg); }
 .navdd-btn:hover, .navdd-btn[aria-expanded="true"] { background: rgba(13, 107, 87, .1); }
 .navdd-panel { position: fixed; z-index: 60; top: calc(max(12px, env(safe-area-inset-top)) + 76px); left: 50%; transform: translateX(-50%); width: min(680px, calc(100vw - 32px)); max-height: calc(100dvh - 110px); overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 18px; padding: 22px 24px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 24px 50px -18px rgba(0,0,0,.4); }
-/* open/close: fade + drop in, closing reverses; visibility keeps the closed panel out of tab order and screen readers */
-.navdd-panel:not(.mnav .navdd-panel) { transform-origin: 50% 0; opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(-50%) translateY(-10px) scale(.97);
-  transition: opacity .18s ease, transform .22s cubic-bezier(.4,0,1,1), visibility 0s .22s; }
+/* open/close: the panel grows out of the Solutions button (--ox set by the script), links rise in one after another; closing is a quicker shrink back */
+.navdd-panel:not(.mnav .navdd-panel) { transform-origin: var(--ox, 50%) -12px; opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(-50%) translateY(-14px) scale(.9);
+  transition: opacity .16s ease, transform .2s cubic-bezier(.4,0,1,1), visibility 0s .2s; }
 .navdd-panel.open:not(.mnav .navdd-panel) { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%);
-  transition: opacity .22s ease, transform .38s cubic-bezier(.22,1,.36,1), visibility 0s; }
-.navdd-panel.open > div { animation: navdd-in .4s cubic-bezier(.22,1,.36,1) both; }
-.navdd-panel.open > div:nth-child(2) { animation-delay: .04s; }
-.navdd-panel.open > div:nth-child(3) { animation-delay: .08s; }
-@keyframes navdd-in { from { opacity: 0; transform: translateY(-6px); } }
+  transition: opacity .2s ease, transform .5s cubic-bezier(.16,1.12,.3,1), visibility 0s; }
+.navdd-panel.open:not(.mnav .navdd-panel) h3, .navdd-panel.open:not(.mnav .navdd-panel) a { animation: navdd-in .45s cubic-bezier(.22,1,.36,1) calc(var(--i, 0) * 22ms + 40ms) both; }
+@keyframes navdd-in { from { opacity: 0; transform: translateY(8px); } }
 /* phone menu group: height slides open and shut where the browser can animate details (Chrome/Edge 131+, Safari 26) */
 .mnav .navdd { interpolate-size: allow-keywords; }
 .mnav .navdd::details-content { block-size: 0; overflow: hidden; opacity: 0; transition: block-size .32s cubic-bezier(.22,1,.36,1), opacity .25s ease, content-visibility .32s allow-discrete; }
 .mnav .navdd[open]::details-content { block-size: auto; opacity: 1; }
 .navdd-btn::after, .navdd summary::after { transition: transform .3s cubic-bezier(.22,1,.36,1); }
-@media (prefers-reduced-motion: reduce) {
-  .navdd-panel, .navdd-panel.open, .mnav .navdd::details-content { transition: none !important; }
-  .navdd-panel.open > div { animation: none; }
+@media (prefers-reduced-motion: reduce) { /* a plain fade, no movement */
+  .navdd-panel:not(.mnav .navdd-panel), .navdd-panel.open:not(.mnav .navdd-panel) { transform: translateX(-50%); transition: opacity .2s ease, visibility 0s linear var(--vd, 0s); }
+  .navdd-panel:not(.mnav .navdd-panel):not(.open) { --vd: .2s; }
+  .navdd-panel.open:not(.mnav .navdd-panel) h3, .navdd-panel.open:not(.mnav .navdd-panel) a { animation: none; }
+  .mnav .navdd::details-content { transition: none; }
 }
 .navdd-panel h3 { margin: 0 0 6px; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--brand); }
 [dir="rtl"] .navdd-panel h3 { text-transform: none; letter-spacing: 0; font-size: .9rem; }
